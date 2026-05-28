@@ -36,7 +36,7 @@ class Simple(ErosionModel):
     
     wave_height = xs.variable()
     wave_period = xs.variable()
-    Bc_simple = xs.variable() # converts wave power to the amount of shoreline retreat
+    Bc = xs.variable() # converts wave power to the amount of shoreline retreat
 
     def initialize(self):
         self.delta_elevation = self.x * 0
@@ -44,7 +44,7 @@ class Simple(ErosionModel):
     
     @xs.runtime(args = 'step_delta')
     def run_step(self,dt):
-        [self.delta_damage, self.delta_elevation, self.shoreline_i] = merge_xr_simple.simple_model(dt, self.x, self.Bc_simple, self.elevation,self.wave_height,
+        [self.delta_damage, self.delta_elevation, self.shoreline_i] = merge_xr_simple.simple_model(dt, self.x, self.Bc, self.elevation,self.wave_height,
                                                                self.wave_period,self.sea_level,self.dx,self.wave_planation_depth)
 
 @xs.process

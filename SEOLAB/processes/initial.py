@@ -11,8 +11,8 @@ class InitialTopo:
     This will set the initial topography.
     """
 
-    slope = xs.variable(static = True, default = 0.01, description = 'initial terrain slope')
-    slope2 = xs.variable(static = True, default = 0.01, description = 'in case of slope break, shallower and gentler inner part')
+    slope = xs.variable(static = True, default = 0.1, description = 'initial terrain slope')
+    slope2 = xs.variable(static = True, default = 0.1, description = 'in case of slope break, shallower and gentler inner part')
 
     x = xs.foreign(Grid,"x")
     elevation = xs.foreign(Topography, 'elevation', intent = 'out')
