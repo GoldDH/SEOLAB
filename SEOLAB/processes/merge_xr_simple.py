@@ -1,5 +1,4 @@
 import numpy as np
-from ..waveFM.fn_waves import fn_wavelength, fn_wavebase, fn_waveenergy, fn_wavespeed, fn_wavepower
 
 def simple_model(dt, x, Bc_simple, elevation, wave_height, wave_period, sea_level, dx, wave_planation_depth):
     """

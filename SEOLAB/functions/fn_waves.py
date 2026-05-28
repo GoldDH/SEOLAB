@@ -1,6 +1,5 @@
 # imports and aliases
 import numpy as np                      # import numpy and create alias
-import math
 
 # functions to transform wave characteristics
 

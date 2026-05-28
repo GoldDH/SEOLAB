@@ -1,5 +1,5 @@
 import numpy as np
-from ..waveFM.fn_intidal_erosion import fn_intidal_erosion
+from ..functions.fn_intidal_erosion import fn_intidal_erosion
 
 # def weathering_model_lognormal(dt, x, R_weathering, supra_elev, elevation, sea_level, dx, delta_elevation):
 #     """

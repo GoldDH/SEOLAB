@@ -2,9 +2,7 @@
 import numpy as np                      # import numpy and create alias
 import scipy as sp                      # import scipy
 from scipy import integrate
-import math
-from ..waveFM.fn_waves import fn_wavelength, fn_wavebase, fn_waveenergy, fn_wavespeed, fn_wavepower
-from ..waveFM.fn_sealevel import fn_FindCoast
+from ..functions.fn_waves import fn_wavelength, fn_wavebase, fn_waveenergy, fn_wavespeed, fn_wavepower
 
 def scape_model(Bc,dx,dt,H0,T,sea_level,X,Z, wave_planation_depth):
         

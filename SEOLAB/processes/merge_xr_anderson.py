@@ -1,7 +1,6 @@
 import numpy as np
 import scipy as sp
-from ..waveFM.fn_waves import fn_wavelength, fn_wavebase, fn_waveenergy, fn_wavespeed, fn_wavepower
-from ..waveFM.fn_sealevel import fn_FindCoast
+from ..functions.fn_waves import fn_wavelength, fn_wavebase, fn_waveenergy, fn_wavespeed, fn_wavepower
 
 
 def anderson_model(dt, x, elevation, wave_height, wave_period, Bi, Bc, P_0, sea_level, dx, wave_planation_depth):
