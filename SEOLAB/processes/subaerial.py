@@ -16,22 +16,19 @@ class Cliff:
     """
 
     C_cliff = xs.variable(default = 0.0, description = 'sensitivity of cliff height consideration')
+    delta_elevation = xs.group('de_erosion') # Only ErosionModel feeds this
+    delta_damage = xs.group('Ecumul')
+    x  = xs.foreign(Grid, 'x')
+    dx = xs.foreign(Grid, 'dx')
+    wave_planation_depth = xs.foreign(SLcurve, 'wave_planation_depth')
+    supra_elev           = xs.foreign(SLcurve, 'supra_elev')
+    sea_level            = xs.foreign(SLcurve, 'sea_level')
+    elevation = xs.foreign(Topography, 'elevation')
+
     damage = xs.variable('x', intent = 'inout', description = 'tracking of the damage')
 
     delta_elevation_cliff = xs.variable('x',intent = 'out', groups= 'de2')
     delta_elevation_correction = xs.variable('x', intent = 'out', groups = 'de2')
-
-    delta_elevation = xs.group('de_erosion') # Only ErosionModel feeds this
-    delta_damage = xs.group('Ecumul')
-
-    x  = xs.foreign(Grid, 'x')
-    dx = xs.foreign(Grid, 'dx')
-
-    elevation = xs.foreign(Topography, 'elevation')
-
-    wave_planation_depth = xs.foreign(SLcurve, 'wave_planation_depth')
-    supra_elev           = xs.foreign(SLcurve, 'supra_elev')
-    sea_level            = xs.foreign(SLcurve, 'sea_level')
 
     def initialize(self):
         self.delta_elevation_cliff      = self.x * 0

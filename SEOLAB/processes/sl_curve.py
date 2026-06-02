@@ -9,10 +9,11 @@ class SLcurve:
     Choosing the sea level mode
     """
     mode = xs.variable(description = 'Option : Static, Fluctuating, Fluctuating_A, Spratt, Bintanja, Clement')
-    sea_level = xs.variable(intent = 'out', description ='Eustasy component of sea level')
-    current = xs.variable(description = 'Final sea level elevation of the scenario. Which is current sea level at 0 kyr', attrs = {'units':'m'})
-    supra_elev = xs.variable(default = 1.5, description = 'elevation of supradtidal erosion. this may be the function of tidel range')
-    wave_planation_depth = xs.variable(default = 0.2, description = 'water depth of wave cut platform formation')
+    current = xs.variable(description = 'Final sea level elevation of the scenario. Which is current sea level at 0 ka', attrs = {'units':'m'})
+    supra_elev = xs.variable(default = 1.5, description = 'elevation of upper limit of intertidal zone relative to the sea level', attrs = {'units':'m'})
+    wave_planation_depth = xs.variable(default = 0.2, description = 'water depth of wave cut platform formation', attrs = {'units':'m'})
+    
+    sea_level = xs.variable(intent = 'out', description ='Eustatic sea level at each timestep')
 
     def initialize(self):
         if self.mode == 'Spratt':

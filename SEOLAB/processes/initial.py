@@ -13,11 +13,11 @@ class InitialTopo:
 
     slope = xs.variable(static = True, default = 0.1, description = 'initial terrain slope')
     slope2 = xs.variable(static = True, default = 0.1, description = 'in case of slope break, shallower and gentler inner part')
-
     x = xs.foreign(Grid,"x")
+    length = xs.foreign(Grid,'length')
+    
     elevation = xs.foreign(Topography, 'elevation', intent = 'out')
     damage = xs.foreign(Cliff,'damage',intent = 'out')
-    length = xs.foreign(Grid,'length')
 
     def initialize(self):
         elevation1 = self.x * self.slope

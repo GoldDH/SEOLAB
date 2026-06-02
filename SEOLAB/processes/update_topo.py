@@ -6,9 +6,10 @@ class Topography:
     This process is for updating the terrace profile topography.
     """
 
-    elevation = xs.variable('x', intent = 'inout')
     delta_elevation = xs.group('de')
     delta_elevation_cliff = xs.group('de2')
+    
+    elevation = xs.variable('x', intent = 'inout')
 
     # This will be used at each end of the timestep for updating the elevation, this will be defined as a finalize step
     def initialize(self):
