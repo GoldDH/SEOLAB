@@ -1,0 +1,790 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Chapter 2-1: Running a Pre-Built Model &#8212; SEOLAB tutorials</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'running';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="SEOLAB tutorials - Home"/>
+    <img src="_static/logo.png" class="logo__image only-dark pst-js-only" alt="SEOLAB tutorials - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Welcome to SEOLAB Tutorials
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="chapter1_xsimlab.html">Chapter 1: xarray-simlab (xsimlab) Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter2_overview.html">Chapter 2: SEOLAB Framework Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter2-1_running.html">Chapter 2-1: Running a Pre-Built Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter2-2_visualization.html">Chapter 2-2: Visualization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter2-3_functions.html">Chapter 2-3: Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter3_expansion.html">Chapter 3: Plugging in Your Own Erosion Model</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Process Reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="processes/Grid.html">Grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="processes/InitialTopo.html">InitialTopo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="processes/SLcurve.html">SLcurve</a></li>
+<li class="toctree-l1"><a class="reference internal" href="processes/Uplift.html">Uplift</a></li>
+<li class="toctree-l1"><a class="reference internal" href="processes/Cliff.html">Cliff</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Visualization code</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="codes_visualization.html">Visualization codes</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2Frunning.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/running.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Chapter 2-1: Running a Pre-Built Model</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-explore-the-model">Step 1: Explore the Model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-set-up-the-input-dataset">Step 2: Set Up the Input Dataset</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#clock-time-setup">Clock (Time Setup)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#input-variables">Input Variables</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-run-the-model">Step 3: Run the Model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-visualize-the-results">Step 4: Visualize the Results</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-5-using-a-different-pre-built-model">Step 5: Using a Different Pre-Built Model</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="chapter-2-1-running-a-pre-built-model">
+<h1>Chapter 2-1: Running a Pre-Built Model<a class="headerlink" href="#chapter-2-1-running-a-pre-built-model" title="Link to this heading">#</a></h1>
+<p>In this chapter, we walk through how to set up and run one of the pre-built SEOLAB models step by step.</p>
+<p>We will use <code class="docutils literal notranslate"><span class="pre">model_simple_salt</span></code> as our example — a model that combines simple wave backwearing with salt weathering.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">xsimlab</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xs</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="o">%</span><span class="k">matplotlib</span> widget
+<span class="o">%</span><span class="k">load_ext</span> xsimlab.ipython
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">SEOLAB.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">model_simple_salt</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="step-1-explore-the-model">
+<h2>Step 1: Explore the Model<a class="headerlink" href="#step-1-explore-the-model" title="Link to this heading">#</a></h2>
+<p>Before running, let’s explore the model structure to understand what processes and inputs are involved.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Print a summary of the model</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">model_simple_salt</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;xsimlab.Model (8 processes, 14 inputs)&gt;
+uplift
+    U                        [in] Uplift rate in (mm / yr)
+sea_level
+    mode                     [in] Option : Static, Fluctuating, Flu...
+    current                  [in] Final sea level elevation of the ...
+    supra_elev               [in] elevation of upper limit of inter...
+    wave_planation_depth     [in] water depth of wave cut platform ...
+grid
+    dx                       [in] distance between grid nodes
+    length                   [in] spatial extent of the model domain
+initZ
+    slope                    [in] initial terrain slope
+    slope2                   [in] in case of slope break, shallower...
+erosion_mode1
+    wave_height              [in]
+    wave_period              [in]
+    Bc                       [in]
+erosion_mode2
+    R_weathering             [in] Retreat rate by weathering, m/yr
+Cliff
+    C_cliff                  [in] sensitivity of cliff height consi...
+topo
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Visualize the process dependency graph</span>
+<span class="n">model_simple_salt</span><span class="o">.</span><span class="n">visualize</span><span class="p">(</span><span class="n">show_inputs</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/5bcfc53c90ecd2dc0100ac88c4eb3501a1e2ea3a719d7ca3c6a5a22e1264255d.png" src="_images/5bcfc53c90ecd2dc0100ac88c4eb3501a1e2ea3a719d7ca3c6a5a22e1264255d.png" />
+</div>
+</div>
+</section>
+<section id="step-2-set-up-the-input-dataset">
+<h2>Step 2: Set Up the Input Dataset<a class="headerlink" href="#step-2-set-up-the-input-dataset" title="Link to this heading">#</a></h2>
+<p>To run the model, we need to prepare an <code class="docutils literal notranslate"><span class="pre">xarray.Dataset</span></code> that contains:</p>
+<ul class="simple">
+<li><p><strong>Clock</strong>: the time array for the simulation</p></li>
+<li><p><strong>Input variables</strong>: grid settings, initial conditions, erosion parameters, sea-level mode</p></li>
+<li><p><strong>Output variables</strong>: which variables to record and at which clock</p></li>
+</ul>
+<section id="clock-time-setup">
+<h3>Clock (Time Setup)<a class="headerlink" href="#clock-time-setup" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Time setup (in years)</span>
+<span class="n">time_start</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">time_end</span>   <span class="o">=</span> <span class="mi">1_000_000</span>   <span class="c1"># 1 Ma simulation</span>
+<span class="n">time_step</span>  <span class="o">=</span> <span class="mi">100</span>         <span class="c1"># 100-year steps</span>
+
+<span class="n">time_array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">time_start</span><span class="p">,</span> <span class="n">time_end</span><span class="p">,</span> <span class="n">time_step</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="input-variables">
+<h3>Input Variables<a class="headerlink" href="#input-variables" title="Link to this heading">#</a></h3>
+<p>Now we define all input parameters using <code class="docutils literal notranslate"><span class="pre">xs.create_setup</span></code>. Each variable is referenced using the format <code class="docutils literal notranslate"><span class="pre">processname__variablename</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ds_in</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">create_setup</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">=</span><span class="n">model_simple_salt</span><span class="p">,</span>
+    <span class="n">clocks</span><span class="o">=</span><span class="p">{</span>
+        <span class="s1">&#39;time&#39;</span><span class="p">:</span> <span class="n">time_array</span><span class="p">,</span>
+        <span class="s1">&#39;time_out&#39;</span><span class="p">:</span> <span class="n">time_array</span><span class="p">[::</span><span class="mi">10</span><span class="p">],</span>  <span class="c1"># record every 10 steps</span>
+    <span class="p">},</span>
+    <span class="n">master_clock</span><span class="o">=</span><span class="s1">&#39;time&#39;</span><span class="p">,</span>
+    <span class="n">input_vars</span><span class="o">=</span><span class="p">{</span>
+        <span class="c1"># Grid</span>
+        <span class="s1">&#39;grid__dx&#39;</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span>          <span class="c1"># grid spacing (m)</span>
+        <span class="s1">&#39;grid__length&#39;</span><span class="p">:</span> <span class="mi">10000</span><span class="p">,</span>   <span class="c1"># domain length (m)</span>
+
+        <span class="c1"># Initial topography</span>
+        <span class="s1">&#39;initT__sea_level_initial&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>    <span class="c1"># initial sea level (m)</span>
+        <span class="s1">&#39;initT__cliff_height&#39;</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span>        <span class="c1"># initial cliff height (m)</span>
+        <span class="s1">&#39;initT__platform_gradient&#39;</span><span class="p">:</span> <span class="mf">0.01</span><span class="p">,</span> <span class="c1"># initial platform slope</span>
+
+        <span class="c1"># Sea level</span>
+        <span class="s1">&#39;sea_level__mode&#39;</span><span class="p">:</span> <span class="s1">&#39;constant&#39;</span><span class="p">,</span>    <span class="c1"># constant sea level</span>
+        <span class="s1">&#39;sea_level__value&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>            <span class="c1"># sea level value (m)</span>
+
+        <span class="c1"># Uplift</span>
+        <span class="s1">&#39;uplift__rate&#39;</span><span class="p">:</span> <span class="mf">0.001</span><span class="p">,</span>            <span class="c1"># uplift rate (m/yr)</span>
+
+        <span class="c1"># Simple wave erosion</span>
+        <span class="s1">&#39;erosion_mode1__retreat_rate&#39;</span><span class="p">:</span> <span class="mf">0.01</span><span class="p">,</span>  <span class="c1"># horizontal retreat rate (m/yr)</span>
+
+        <span class="c1"># Salt weathering</span>
+        <span class="s1">&#39;erosion_mode2__weathering_rate&#39;</span><span class="p">:</span> <span class="mf">0.001</span><span class="p">,</span>  <span class="c1"># weathering rate (m/yr)</span>
+        <span class="s1">&#39;erosion_mode2__weathering_range&#39;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>     <span class="c1"># weathering range above/below sea level (m)</span>
+    <span class="p">},</span>
+    <span class="n">output_vars</span><span class="o">=</span><span class="p">{</span>
+        <span class="s1">&#39;topo__elevation&#39;</span><span class="p">:</span> <span class="s1">&#39;time_out&#39;</span><span class="p">,</span>    <span class="c1"># record elevation at each output step</span>
+        <span class="s1">&#39;sea_level__sl&#39;</span><span class="p">:</span> <span class="s1">&#39;time_out&#39;</span><span class="p">,</span>      <span class="c1"># record sea level</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+
+<span class="n">ds_in</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">KeyError</span><span class="g g-Whitespace">                                  </span>Traceback (most recent call last)
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">5</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
+<span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">ds_in</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">create_setup</span><span class="p">(</span>
+<span class="g g-Whitespace">      </span><span class="mi">2</span>     <span class="n">model</span><span class="o">=</span><span class="n">model_simple_salt</span><span class="p">,</span>
+<span class="g g-Whitespace">      </span><span class="mi">3</span>     <span class="n">clocks</span><span class="o">=</span><span class="p">{</span>
+<span class="g g-Whitespace">      </span><span class="mi">4</span>         <span class="s1">&#39;time&#39;</span><span class="p">:</span> <span class="n">time_array</span><span class="p">,</span>
+
+<span class="nn">File /opt/miniconda3/envs/seolabbook/lib/python3.11/site-packages/xsimlab/xr_accessor.py:918,</span> in <span class="ni">create_setup</span><span class="nt">(model, clocks, master_clock, input_vars, output_vars, fill_default)</span>
+<span class="g g-Whitespace">    </span><span class="mi">911</span>     <span class="k">else</span><span class="p">:</span>
+<span class="g g-Whitespace">    </span><span class="mi">912</span>         <span class="k">return</span> <span class="n">ds</span>
+<span class="g g-Whitespace">    </span><span class="mi">914</span> <span class="n">ds</span> <span class="o">=</span> <span class="p">(</span>
+<span class="g g-Whitespace">    </span><span class="mi">915</span>     <span class="n">Dataset</span><span class="p">()</span>
+<span class="g g-Whitespace">    </span><span class="mi">916</span>     <span class="o">.</span><span class="n">xsimlab</span><span class="o">.</span><span class="n">update_clocks</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="p">,</span> <span class="n">clocks</span><span class="o">=</span><span class="n">clocks</span><span class="p">,</span> <span class="n">master_clock</span><span class="o">=</span><span class="n">master_clock</span><span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">917</span>     <span class="o">.</span><span class="n">pipe</span><span class="p">(</span><span class="n">maybe_fill_default</span><span class="p">)</span>
+<span class="ne">--&gt; </span><span class="mi">918</span>     <span class="o">.</span><span class="n">xsimlab</span><span class="o">.</span><span class="n">update_vars</span><span class="p">(</span>
+<span class="g g-Whitespace">    </span><span class="mi">919</span>         <span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="p">,</span> <span class="n">input_vars</span><span class="o">=</span><span class="n">input_vars</span><span class="p">,</span> <span class="n">output_vars</span><span class="o">=</span><span class="n">output_vars</span>
+<span class="g g-Whitespace">    </span><span class="mi">920</span>     <span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">921</span> <span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">923</span> <span class="k">return</span> <span class="n">ds</span>
+
+<span class="nn">File /opt/miniconda3/envs/seolabbook/lib/python3.11/site-packages/xsimlab/xr_accessor.py:579,</span> in <span class="ni">SimlabAccessor.update_vars</span><span class="nt">(self, model, input_vars, output_vars)</span>
+<span class="g g-Whitespace">    </span><span class="mi">576</span> <span class="n">ds</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ds</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="g g-Whitespace">    </span><span class="mi">578</span> <span class="k">if</span> <span class="n">input_vars</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<span class="ne">--&gt; </span><span class="mi">579</span>     <span class="n">ds</span><span class="o">.</span><span class="n">xsimlab</span><span class="o">.</span><span class="n">_set_input_vars</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">_flatten_inputs</span><span class="p">(</span><span class="n">input_vars</span><span class="p">))</span>
+<span class="g g-Whitespace">    </span><span class="mi">581</span> <span class="k">if</span> <span class="n">output_vars</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<span class="g g-Whitespace">    </span><span class="mi">582</span>     <span class="n">ds</span><span class="o">.</span><span class="n">xsimlab</span><span class="o">.</span><span class="n">_set_output_vars</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">output_vars</span><span class="p">)</span>
+
+<span class="nn">File /opt/miniconda3/envs/seolabbook/lib/python3.11/site-packages/xsimlab/xr_accessor.py:295,</span> in <span class="ni">SimlabAccessor._set_input_vars</span><span class="nt">(self, model, input_vars)</span>
+<span class="g g-Whitespace">    </span><span class="mi">292</span> <span class="n">invalid_inputs</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">input_vars</span><span class="p">)</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">input_vars</span><span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">294</span> <span class="k">if</span> <span class="n">invalid_inputs</span><span class="p">:</span>
+<span class="ne">--&gt; </span><span class="mi">295</span>     <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span>
+<span class="g g-Whitespace">    </span><span class="mi">296</span>         <span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">invalid_inputs</span><span class="p">])</span>
+<span class="g g-Whitespace">    </span><span class="mi">297</span>         <span class="o">+</span> <span class="sa">f</span><span class="s2">&quot; is/are not valid key(s) for input variables in model </span><span class="si">{</span><span class="n">model</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+<span class="g g-Whitespace">    </span><span class="mi">298</span>     <span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">300</span> <span class="k">for</span> <span class="n">var_key</span><span class="p">,</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">input_vars</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+<span class="g g-Whitespace">    </span><span class="mi">301</span>     <span class="n">var_metadata</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">cache</span><span class="p">[</span><span class="n">var_key</span><span class="p">][</span><span class="s2">&quot;metadata&quot;</span><span class="p">]</span>
+
+<span class="ne">KeyError</span>: &quot;(&#39;erosion_mode2&#39;, &#39;weathering_range&#39;), (&#39;initT&#39;, &#39;cliff_height&#39;), (&#39;initT&#39;, &#39;sea_level_initial&#39;), (&#39;uplift&#39;, &#39;rate&#39;), (&#39;erosion_mode1&#39;, &#39;retreat_rate&#39;), (&#39;initT&#39;, &#39;platform_gradient&#39;), (&#39;sea_level&#39;, &#39;value&#39;), (&#39;erosion_mode2&#39;, &#39;weathering_rate&#39;) is/are not valid key(s) for input variables in model &lt;xsimlab.Model (8 processes, 14 inputs)&gt;\nuplift\n    U                        [in] Uplift rate in (mm / yr)\nsea_level\n    mode                     [in] Option : Static, Fluctuating, Flu...\n    current                  [in] Final sea level elevation of the ...\n    supra_elev               [in] elevation of upper limit of inter...\n    wave_planation_depth     [in] water depth of wave cut platform ...\ngrid\n    dx                       [in] distance between grid nodes\n    length                   [in] spatial extent of the model domain\ninitZ\n    slope                    [in] initial terrain slope\n    slope2                   [in] in case of slope break, shallower...\nerosion_mode1\n    wave_height              [in]\n    wave_period              [in]\n    Bc                       [in]\nerosion_mode2\n    R_weathering             [in] Retreat rate by weathering, m/yr\nCliff\n    C_cliff                  [in] sensitivity of cliff height consi...\ntopo\n&quot;
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="step-3-run-the-model">
+<h2>Step 3: Run the Model<a class="headerlink" href="#step-3-run-the-model" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ds_out</span> <span class="o">=</span> <span class="n">ds_in</span><span class="o">.</span><span class="n">xsimlab</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">model_simple_salt</span><span class="p">)</span>
+<span class="n">ds_out</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="step-4-visualize-the-results">
+<h2>Step 4: Visualize the Results<a class="headerlink" href="#step-4-visualize-the-results" title="Link to this heading">#</a></h2>
+<p>The output <code class="docutils literal notranslate"><span class="pre">ds_out</span></code> is an <code class="docutils literal notranslate"><span class="pre">xarray.Dataset</span></code> containing all the recorded variables. Let’s plot the topographic evolution over time.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+
+<span class="c1"># Plot elevation profiles at every 100th output step</span>
+<span class="n">n_steps</span> <span class="o">=</span> <span class="n">ds_out</span><span class="o">.</span><span class="n">time_out</span><span class="o">.</span><span class="n">size</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n_steps</span><span class="p">,</span> <span class="n">n_steps</span> <span class="o">//</span> <span class="mi">10</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+        <span class="n">ds_out</span><span class="o">.</span><span class="n">x</span><span class="p">,</span>
+        <span class="n">ds_out</span><span class="p">[</span><span class="s1">&#39;topo__elevation&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">isel</span><span class="p">(</span><span class="n">time_out</span><span class="o">=</span><span class="n">i</span><span class="p">),</span>
+        <span class="n">alpha</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span>
+        <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;t = </span><span class="si">{</span><span class="n">ds_out</span><span class="o">.</span><span class="n">time_out</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">/</span><span class="mi">1000</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> ka&quot;</span>
+    <span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;k&#39;</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;--&#39;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;Sea level&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Distance (m)&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Elevation (m)&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Topographic evolution — model_simple_salt&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s1">&#39;upper right&#39;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="step-5-using-a-different-pre-built-model">
+<h2>Step 5: Using a Different Pre-Built Model<a class="headerlink" href="#step-5-using-a-different-pre-built-model" title="Link to this heading">#</a></h2>
+<p>Switching to a different model is straightforward — just import a different model and pass it to <code class="docutils literal notranslate"><span class="pre">xsimlab.run()</span></code>.</p>
+<p>For example, to use the Anderson wave erosion model instead:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">SEOLAB.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">model_anderson_salt</span>
+
+<span class="c1"># Update input vars specific to the Anderson model</span>
+<span class="n">ds_in_anderson</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">create_setup</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">=</span><span class="n">model_anderson_salt</span><span class="p">,</span>
+    <span class="n">clocks</span><span class="o">=</span><span class="p">{</span>
+        <span class="s1">&#39;time&#39;</span><span class="p">:</span> <span class="n">time_array</span><span class="p">,</span>
+        <span class="s1">&#39;time_out&#39;</span><span class="p">:</span> <span class="n">time_array</span><span class="p">[::</span><span class="mi">10</span><span class="p">],</span>
+    <span class="p">},</span>
+    <span class="n">master_clock</span><span class="o">=</span><span class="s1">&#39;time&#39;</span><span class="p">,</span>
+    <span class="n">input_vars</span><span class="o">=</span><span class="p">{</span>
+        <span class="s1">&#39;grid__dx&#39;</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span>
+        <span class="s1">&#39;grid__length&#39;</span><span class="p">:</span> <span class="mi">10000</span><span class="p">,</span>
+        <span class="s1">&#39;initT__sea_level_initial&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+        <span class="s1">&#39;initT__cliff_height&#39;</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span>
+        <span class="s1">&#39;initT__platform_gradient&#39;</span><span class="p">:</span> <span class="mf">0.01</span><span class="p">,</span>
+        <span class="s1">&#39;sea_level__mode&#39;</span><span class="p">:</span> <span class="s1">&#39;constant&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;sea_level__value&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+        <span class="s1">&#39;uplift__rate&#39;</span><span class="p">:</span> <span class="mf">0.001</span><span class="p">,</span>
+        <span class="c1"># Anderson-specific parameters</span>
+        <span class="s1">&#39;erosion_mode1__wave_height&#39;</span><span class="p">:</span> <span class="mf">1.5</span><span class="p">,</span>    <span class="c1"># offshore wave height (m)</span>
+        <span class="s1">&#39;erosion_mode1__wave_period&#39;</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span>     <span class="c1"># wave period (s)</span>
+        <span class="s1">&#39;erosion_mode1__Ki&#39;</span><span class="p">:</span> <span class="mf">1e-4</span><span class="p">,</span>            <span class="c1"># erosion coefficient</span>
+        <span class="s1">&#39;erosion_mode2__weathering_rate&#39;</span><span class="p">:</span> <span class="mf">0.001</span><span class="p">,</span>
+        <span class="s1">&#39;erosion_mode2__weathering_range&#39;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="n">output_vars</span><span class="o">=</span><span class="p">{</span>
+        <span class="s1">&#39;topo__elevation&#39;</span><span class="p">:</span> <span class="s1">&#39;time_out&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;sea_level__sl&#39;</span><span class="p">:</span> <span class="s1">&#39;time_out&#39;</span><span class="p">,</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+
+<span class="n">ds_out_anderson</span> <span class="o">=</span> <span class="n">ds_in_anderson</span><span class="o">.</span><span class="n">xsimlab</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">model_anderson_salt</span><span class="p">)</span>
+<span class="n">ds_out_anderson</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Each model has its own set of input variables. Use <code class="docutils literal notranslate"><span class="pre">print(model)</span></code> or <code class="docutils literal notranslate"><span class="pre">model.visualize(show_inputs=True)</span></code> to check what inputs are required for a given model.</p>
+</div>
+<p>In the next chapter, we will learn how to plug in your own erosion model into the framework.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "seolabbook"
+        },
+        kernelOptions: {
+            name: "seolabbook",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'seolabbook'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-explore-the-model">Step 1: Explore the Model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-set-up-the-input-dataset">Step 2: Set Up the Input Dataset</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#clock-time-setup">Clock (Time Setup)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#input-variables">Input Variables</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-run-the-model">Step 3: Run the Model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-visualize-the-results">Step 4: Visualize the Results</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-5-using-a-different-pre-built-model">Step 5: Using a Different Pre-Built Model</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Duhwan Keum
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

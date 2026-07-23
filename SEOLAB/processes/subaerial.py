@@ -62,10 +62,10 @@ class Cliff:
             n_dx = int(damage_shoreline / self.dx) 
 
             self.delta_elevation_cliff[shoreline: shoreline + n_dx] = (self.sea_level - self.wave_planation_depth) - self.elevation[shoreline: shoreline + n_dx]
-            self.delta_elevation_correction[shoreline: shoreline + n_dx] = - tot_de[shoreline: shoreline + n_dx] # no erosion on cliff eroded surface 
+            # self.delta_elevation_correction[shoreline: shoreline + n_dx] = - tot_de[shoreline: shoreline + n_dx] # no erosion on cliff eroded surface 
 
             rem = self.damage[shoreline] - n_dx * self.dx
-            self.damage[shoreline : shoreline + n_dx + 1] = 0
+            self.damage[shoreline : shoreline + n_dx] = 0
             self.damage[shoreline + n_dx] = rem
 
         # Cliff retreat by weathering
@@ -74,8 +74,8 @@ class Cliff:
             n_dx = int(damage_supratide / self.dx)
 
             self.delta_elevation_cliff[supratide: supratide + n_dx] = (self.sea_level + self.supra_elev) - self.elevation[supratide: supratide + n_dx]
-            self.delta_elevation_correction[supratide: supratide + n_dx] = - tot_de[supratide: supratide + n_dx] # no erosion on cliff eroded surface 
+            # self.delta_elevation_correction[supratide: supratide + n_dx] = - tot_de[supratide: supratide + n_dx] # no erosion on cliff eroded surface 
            
             rem = self.damage[supratide] - n_dx * self.dx
-            self.damage[supratide : supratide + n_dx + 1] = 0
+            self.damage[supratide : supratide + n_dx] = 0
             self.damage[supratide + n_dx] = rem

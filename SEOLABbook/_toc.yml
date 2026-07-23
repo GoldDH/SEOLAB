@@ -1,0 +1,24 @@
+# Table of contents
+
+format: jb-book
+root: intro
+parts:
+- caption: Tutorials
+  chapters:
+  - file: chapter1_xsimlab
+  - file: chapter2_overview
+  - file: chapter2-1_running
+  - file: chapter2-2_visualization
+  - file: chapter2-3_functions
+  - file: chapter3_expansion
+- caption: Process Reference
+  chapters:
+  - file: processes/Grid
+  - file: processes/InitialTopo
+  - file: processes/SLcurve
+  - file: processes/Uplift
+  - file: processes/Topography
+  - file: processes/Uplift
+- caption: Visualization code
+  chapters:
+  - file: codes_visualization

@@ -1,0 +1,365 @@
+{
+    "metadata": {
+        ".zattrs": {},
+        ".zgroup": {
+            "zarr_format": 2
+        },
+        "Cliff__C_cliff/.zarray": {
+            "chunks": [],
+            "compressor": null,
+            "dtype": "<i8",
+            "fill_value": null,
+            "filters": null,
+            "order": "C",
+            "shape": [],
+            "zarr_format": 2
+        },
+        "Cliff__C_cliff/.zattrs": {
+            "_ARRAY_DIMENSIONS": [],
+            "description": "sensitivity of cliff height consideration"
+        },
+        "erosion_mode1__Bc_simple/.zarray": {
+            "chunks": [],
+            "compressor": null,
+            "dtype": "<f8",
+            "fill_value": "NaN",
+            "filters": null,
+            "order": "C",
+            "shape": [],
+            "zarr_format": 2
+        },
+        "erosion_mode1__Bc_simple/.zattrs": {
+            "_ARRAY_DIMENSIONS": []
+        },
+        "erosion_mode1__wave_height/.zarray": {
+            "chunks": [],
+            "compressor": null,
+            "dtype": "<i8",
+            "fill_value": null,
+            "filters": null,
+            "order": "C",
+            "shape": [],
+            "zarr_format": 2
+        },
+        "erosion_mode1__wave_height/.zattrs": {
+            "_ARRAY_DIMENSIONS": []
+        },
+        "erosion_mode1__wave_period/.zarray": {
+            "chunks": [],
+            "compressor": null,
+            "dtype": "<i8",
+            "fill_value": null,
+            "filters": null,
+            "order": "C",
+            "shape": [],
+            "zarr_format": 2
+        },
+        "erosion_mode1__wave_period/.zattrs": {
+            "_ARRAY_DIMENSIONS": []
+        },
+        "erosion_mode2__R_weathering/.zarray": {
+            "chunks": [],
+            "compressor": null,
+            "dtype": "<f8",
+            "fill_value": "NaN",
+            "filters": null,
+            "order": "C",
+            "shape": [],
+            "zarr_format": 2
+        },
+        "erosion_mode2__R_weathering/.zattrs": {
+            "_ARRAY_DIMENSIONS": [],
+            "description": "Retreat rate by weathering, m/yr"
+        },
+        "erosion_mode2__delta_elevation/.zarray": {
+            "chunks": [
+                94,
+                6250
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<f8",
+            "fill_value": "NaN",
+            "filters": null,
+            "order": "C",
+            "shape": [
+                6001,
+                200000
+            ],
+            "zarr_format": 2
+        },
+        "erosion_mode2__delta_elevation/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "time",
+                "x"
+            ]
+        },
+        "grid__dx/.zarray": {
+            "chunks": [],
+            "compressor": null,
+            "dtype": "<f8",
+            "fill_value": "NaN",
+            "filters": null,
+            "order": "C",
+            "shape": [],
+            "zarr_format": 2
+        },
+        "grid__dx/.zattrs": {
+            "_ARRAY_DIMENSIONS": [],
+            "description": "distance between grid nodes",
+            "units": "m"
+        },
+        "grid__length/.zarray": {
+            "chunks": [],
+            "compressor": null,
+            "dtype": "<i8",
+            "fill_value": null,
+            "filters": null,
+            "order": "C",
+            "shape": [],
+            "zarr_format": 2
+        },
+        "grid__length/.zattrs": {
+            "_ARRAY_DIMENSIONS": [],
+            "description": "spatial extent of the model domain",
+            "units": "m"
+        },
+        "initZ__slope/.zarray": {
+            "chunks": [],
+            "compressor": null,
+            "dtype": "<f8",
+            "fill_value": "NaN",
+            "filters": null,
+            "order": "C",
+            "shape": [],
+            "zarr_format": 2
+        },
+        "initZ__slope/.zattrs": {
+            "_ARRAY_DIMENSIONS": [],
+            "description": "initial terrain slope"
+        },
+        "initZ__slope2/.zarray": {
+            "chunks": [],
+            "compressor": null,
+            "dtype": "<f8",
+            "fill_value": "NaN",
+            "filters": null,
+            "order": "C",
+            "shape": [],
+            "zarr_format": 2
+        },
+        "initZ__slope2/.zattrs": {
+            "_ARRAY_DIMENSIONS": [],
+            "description": "in case of slope break, shallower and gentler inner part"
+        },
+        "otime/.zarray": {
+            "chunks": [
+                601
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<i8",
+            "fill_value": null,
+            "filters": null,
+            "order": "C",
+            "shape": [
+                601
+            ],
+            "zarr_format": 2
+        },
+        "otime/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "otime"
+            ],
+            "__xsimlab_output_clock__": 1
+        },
+        "sea_level__current/.zarray": {
+            "chunks": [],
+            "compressor": null,
+            "dtype": "<i8",
+            "fill_value": null,
+            "filters": null,
+            "order": "C",
+            "shape": [],
+            "zarr_format": 2
+        },
+        "sea_level__current/.zattrs": {
+            "_ARRAY_DIMENSIONS": [],
+            "description": "Final sea level elevation of the scenario. Which is current sea level at 0 kyr",
+            "units": "m"
+        },
+        "sea_level__mode/.zarray": {
+            "chunks": [],
+            "compressor": null,
+            "dtype": "<U8",
+            "fill_value": null,
+            "filters": null,
+            "order": "C",
+            "shape": [],
+            "zarr_format": 2
+        },
+        "sea_level__mode/.zattrs": {
+            "_ARRAY_DIMENSIONS": [],
+            "description": "Option : Static, Fluctuating, Fluctuating_A, Spratt, Bintanja, Clement"
+        },
+        "sea_level__sea_level/.zarray": {
+            "chunks": [
+                6001
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<f8",
+            "fill_value": "NaN",
+            "filters": null,
+            "order": "C",
+            "shape": [
+                6001
+            ],
+            "zarr_format": 2
+        },
+        "sea_level__sea_level/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "time"
+            ],
+            "description": "Eustasy component of sea level"
+        },
+        "sea_level__supra_elev/.zarray": {
+            "chunks": [],
+            "compressor": null,
+            "dtype": "<i8",
+            "fill_value": null,
+            "filters": null,
+            "order": "C",
+            "shape": [],
+            "zarr_format": 2
+        },
+        "sea_level__supra_elev/.zattrs": {
+            "_ARRAY_DIMENSIONS": [],
+            "description": "elevation of supradtidal erosion. this may be the function of tidel range"
+        },
+        "sea_level__wave_planation_depth/.zarray": {
+            "chunks": [],
+            "compressor": null,
+            "dtype": "<f8",
+            "fill_value": "NaN",
+            "filters": null,
+            "order": "C",
+            "shape": [],
+            "zarr_format": 2
+        },
+        "sea_level__wave_planation_depth/.zattrs": {
+            "_ARRAY_DIMENSIONS": [],
+            "description": "water depth of wave cut platform formation"
+        },
+        "time/.zarray": {
+            "chunks": [
+                6001
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<i8",
+            "fill_value": null,
+            "filters": null,
+            "order": "C",
+            "shape": [
+                6001
+            ],
+            "zarr_format": 2
+        },
+        "time/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "time"
+            ],
+            "__xsimlab_master_clock__": 1,
+            "__xsimlab_output_clock__": 1
+        },
+        "topo__elevation/.zarray": {
+            "chunks": [
+                19,
+                12500
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<f8",
+            "fill_value": "NaN",
+            "filters": null,
+            "order": "C",
+            "shape": [
+                601,
+                200000
+            ],
+            "zarr_format": 2
+        },
+        "topo__elevation/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "otime",
+                "x"
+            ]
+        },
+        "uplift__U/.zarray": {
+            "chunks": [],
+            "compressor": null,
+            "dtype": "<f8",
+            "fill_value": "NaN",
+            "filters": null,
+            "order": "C",
+            "shape": [],
+            "zarr_format": 2
+        },
+        "uplift__U/.zattrs": {
+            "_ARRAY_DIMENSIONS": [],
+            "description": "Uplift rate in (mm / yr)"
+        },
+        "x/.zarray": {
+            "chunks": [
+                50000
+            ],
+            "compressor": {
+                "blocksize": 0,
+                "clevel": 5,
+                "cname": "lz4",
+                "id": "blosc",
+                "shuffle": 1
+            },
+            "dtype": "<f8",
+            "fill_value": "NaN",
+            "filters": null,
+            "order": "C",
+            "shape": [
+                200000
+            ],
+            "zarr_format": 2
+        },
+        "x/.zattrs": {
+            "_ARRAY_DIMENSIONS": [
+                "x"
+            ]
+        }
+    },
+    "zarr_consolidated_format": 1
+}

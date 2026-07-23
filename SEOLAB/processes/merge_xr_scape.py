@@ -13,7 +13,7 @@ def scape_model(Bc,dx,dt,H0,T,sea_level,X,Z, wave_planation_depth):
     dt     timestep, s
     H_0    offshore wave height, m
     T      offshore wave period
-    delta_E_cum  tracker of cumulative cliff retreat
+    delta_damage  tracker of cumulative cliff retreat
     SL     current sea level
     X      x-coordinates
     Z      topography along X
@@ -24,7 +24,7 @@ def scape_model(Bc,dx,dt,H0,T,sea_level,X,Z, wave_planation_depth):
     ixcoast = np.argmax(Z > sea_level - wave_planation_depth) # index of coastline, first emerged point
     h[np.where(h - wave_planation_depth < 0)] = 0     # set depth of 0 landward of the coast
     delta_elevation = Z * 0 # change in elevation, should be resetted every timestep
-    delta_E_cum = np.zeros_like(Z)
+    delta_damage = np.zeros_like(Z)
     
     # physical parameters
     # L     = fn_wavelength(T)
@@ -63,6 +63,6 @@ def scape_model(Bc,dx,dt,H0,T,sea_level,X,Z, wave_planation_depth):
     # cliff retreat
     if np.max(Z)>SL:               # first check if any domain is emerged
         R_cliff = Bc * S_surf * ( H_break**(13/4) * T**(3/2) ) * dt  # retreat per time step, eq. 3 in Walkden and Hall (2005) with Bc=1/R
-        delta_E_cum[ixcoast] = delta_E_cum[ixcoast] + R_cliff     # cumulative retreat
+        delta_damage[ixcoast] = delta_damage[ixcoast] + R_cliff     # cumulative retreat
 
-    return delta_E_cum, delta_elevation, ixcoast  # export relevant values
+    return delta_damage, delta_elevation, ixcoast  # export relevant values

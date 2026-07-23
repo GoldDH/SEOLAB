@@ -21,7 +21,6 @@ def weathering_model(dt, x, R_weathering, supra_elev, elevation, sea_level, dx, 
                  (elevation <= sea_level + supra_elev)
                  
     if not np.any(intertidal):
-        print('WARNING: No intertidal zone found, skipping erosion step.')
         return delta_E_cum, delta_elevation, 0
 
     # ── apply erosion everywhere in intertidal mask ───────────────────────────
