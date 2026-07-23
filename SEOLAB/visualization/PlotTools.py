@@ -64,10 +64,11 @@ def find_shoreline(ds,i):
     sl = ds.sea_level__sea_level.sel(time = t)
     sh_e = ds.sea_level__wave_planation_depth
 
-    # Find where elevation crosses sl + sh_e (shoreface base)
-    sh_diff = (elev - sl + sh_e).values
-    sh = np.argmin(np.abs(sh_diff))  # closest to zero
-    return sh
+    submerged = elev <= sl - sh_e   
+    if not np.any(submerged):
+        return 0
+
+    return np.where(submerged)[0][-1]   # last submerged index
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Layer 1 — ds helpers  (computation only, no plotting)
