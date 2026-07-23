@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -182,8 +182,8 @@
 <li class="toctree-l1"><a class="reference internal" href="processes/Grid.html">Grid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="processes/InitialTopo.html">InitialTopo</a></li>
 <li class="toctree-l1"><a class="reference internal" href="processes/SLcurve.html">SLcurve</a></li>
+<li class="toctree-l1"><a class="reference internal" href="processes/Topography.html">Topography</a></li>
 <li class="toctree-l1"><a class="reference internal" href="processes/Uplift.html">Uplift</a></li>
-<li class="toctree-l1"><a class="reference internal" href="processes/Cliff.html">Cliff</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Visualization code</span></p>
 <ul class="nav bd-sidenav">
@@ -431,23 +431,23 @@
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;xsimlab.Model (8 processes, 14 inputs)&gt;
-uplift
-    U                        [in] Uplift rate in (mm / yr)
-sea_level
-    mode                     [in] Option : Static, Fluctuating, Flu...
-    current                  [in] Final sea level elevation of the ...
-    supra_elev               [in] elevation of upper limit of inter...
-    wave_planation_depth     [in] water depth of wave cut platform ...
 grid
     dx                       [in] distance between grid nodes
     length                   [in] spatial extent of the model domain
 initZ
     slope                    [in] initial terrain slope
     slope2                   [in] in case of slope break, shallower...
+sea_level
+    mode                     [in] Option : Static, Fluctuating, Flu...
+    current                  [in] Final sea level elevation of the ...
+    supra_elev               [in] elevation of upper limit of inter...
+    wave_planation_depth     [in] water depth of wave cut platform ...
 erosion_mode1
     wave_height              [in]
     wave_period              [in]
     Bc                       [in]
+uplift
+    U                        [in] Uplift rate in (mm / yr)
 erosion_mode2
     R_weathering             [in] Retreat rate by weathering, m/yr
 Cliff
@@ -465,7 +465,7 @@ topo
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/5bcfc53c90ecd2dc0100ac88c4eb3501a1e2ea3a719d7ca3c6a5a22e1264255d.png" src="_images/5bcfc53c90ecd2dc0100ac88c4eb3501a1e2ea3a719d7ca3c6a5a22e1264255d.png" />
+<img alt="_images/044591021bd8c1d53aa137dd2ea47584ee60f781867fec848759187864819f44.png" src="_images/044591021bd8c1d53aa137dd2ea47584ee60f781867fec848759187864819f44.png" />
 </div>
 </div>
 </section>
@@ -577,7 +577,7 @@ topo
 <span class="g g-Whitespace">    </span><span class="mi">300</span> <span class="k">for</span> <span class="n">var_key</span><span class="p">,</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">input_vars</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
 <span class="g g-Whitespace">    </span><span class="mi">301</span>     <span class="n">var_metadata</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">cache</span><span class="p">[</span><span class="n">var_key</span><span class="p">][</span><span class="s2">&quot;metadata&quot;</span><span class="p">]</span>
 
-<span class="ne">KeyError</span>: &quot;(&#39;erosion_mode2&#39;, &#39;weathering_range&#39;), (&#39;initT&#39;, &#39;cliff_height&#39;), (&#39;initT&#39;, &#39;sea_level_initial&#39;), (&#39;uplift&#39;, &#39;rate&#39;), (&#39;erosion_mode1&#39;, &#39;retreat_rate&#39;), (&#39;initT&#39;, &#39;platform_gradient&#39;), (&#39;sea_level&#39;, &#39;value&#39;), (&#39;erosion_mode2&#39;, &#39;weathering_rate&#39;) is/are not valid key(s) for input variables in model &lt;xsimlab.Model (8 processes, 14 inputs)&gt;\nuplift\n    U                        [in] Uplift rate in (mm / yr)\nsea_level\n    mode                     [in] Option : Static, Fluctuating, Flu...\n    current                  [in] Final sea level elevation of the ...\n    supra_elev               [in] elevation of upper limit of inter...\n    wave_planation_depth     [in] water depth of wave cut platform ...\ngrid\n    dx                       [in] distance between grid nodes\n    length                   [in] spatial extent of the model domain\ninitZ\n    slope                    [in] initial terrain slope\n    slope2                   [in] in case of slope break, shallower...\nerosion_mode1\n    wave_height              [in]\n    wave_period              [in]\n    Bc                       [in]\nerosion_mode2\n    R_weathering             [in] Retreat rate by weathering, m/yr\nCliff\n    C_cliff                  [in] sensitivity of cliff height consi...\ntopo\n&quot;
+<span class="ne">KeyError</span>: &quot;(&#39;erosion_mode1&#39;, &#39;retreat_rate&#39;), (&#39;erosion_mode2&#39;, &#39;weathering_rate&#39;), (&#39;erosion_mode2&#39;, &#39;weathering_range&#39;), (&#39;initT&#39;, &#39;platform_gradient&#39;), (&#39;initT&#39;, &#39;cliff_height&#39;), (&#39;initT&#39;, &#39;sea_level_initial&#39;), (&#39;uplift&#39;, &#39;rate&#39;), (&#39;sea_level&#39;, &#39;value&#39;) is/are not valid key(s) for input variables in model &lt;xsimlab.Model (8 processes, 14 inputs)&gt;\ngrid\n    dx                       [in] distance between grid nodes\n    length                   [in] spatial extent of the model domain\ninitZ\n    slope                    [in] initial terrain slope\n    slope2                   [in] in case of slope break, shallower...\nsea_level\n    mode                     [in] Option : Static, Fluctuating, Flu...\n    current                  [in] Final sea level elevation of the ...\n    supra_elev               [in] elevation of upper limit of inter...\n    wave_planation_depth     [in] water depth of wave cut platform ...\nerosion_mode1\n    wave_height              [in]\n    wave_period              [in]\n    Bc                       [in]\nuplift\n    U                        [in] Uplift rate in (mm / yr)\nerosion_mode2\n    R_weathering             [in] Retreat rate by weathering, m/yr\nCliff\n    C_cliff                  [in] sensitivity of cliff height consi...\ntopo\n&quot;
 </pre></div>
 </div>
 </div>

@@ -35,7 +35,7 @@ pip install seolab
 ```
 
 Then clone this repository and launch JupyterLab:
-
+**Not ready yet**
 ```bash
 git clone https://github.com/your-repo/SEOLAB.git # Update this after change it public
 cd SEOLAB

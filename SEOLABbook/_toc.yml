@@ -16,9 +16,9 @@ parts:
   - file: processes/Grid
   - file: processes/InitialTopo
   - file: processes/SLcurve
+  - file: processes/Cliff
   - file: processes/Uplift
   - file: processes/Topography
-  - file: processes/Uplift
 - caption: Visualization code
   chapters:
   - file: codes_visualization

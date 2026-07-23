@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -182,8 +182,9 @@
 <li class="toctree-l1"><a class="reference internal" href="processes/Grid.html">Grid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="processes/InitialTopo.html">InitialTopo</a></li>
 <li class="toctree-l1"><a class="reference internal" href="processes/SLcurve.html">SLcurve</a></li>
-<li class="toctree-l1"><a class="reference internal" href="processes/Uplift.html">Uplift</a></li>
 <li class="toctree-l1"><a class="reference internal" href="processes/Cliff.html">Cliff</a></li>
+<li class="toctree-l1"><a class="reference internal" href="processes/Uplift.html">Uplift</a></li>
+<li class="toctree-l1"><a class="reference internal" href="processes/Topography.html">Topography</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Visualization code</span></p>
 <ul class="nav bd-sidenav">
@@ -472,7 +473,7 @@
 </section>
 <section id="cliff">
 <h3>8. <a class="reference internal" href="processes/Cliff.html"><span class="doc">Cliff</span></a><a class="headerlink" href="#cliff" title="Link to this heading">#</a></h3>
-<p>Handles cliff geometry and retreat in grid cells.</p>
+<p>Acts as the control tower of the erosion system. Collects cumulative erosion damage from all erosion processes and determines whether cliff retreat occurs in this timestep — and if so, by how many grid cells.</p>
 </section>
 <section id="uplift">
 <h3>9. <a class="reference internal" href="processes/Uplift.html"><span class="doc">Uplift</span></a><a class="headerlink" href="#uplift" title="Link to this heading">#</a></h3>
@@ -480,7 +481,7 @@
 </section>
 <section id="topography">
 <h3>10. <a class="reference internal" href="processes/Topography.html"><span class="doc">Topography</span></a><a class="headerlink" href="#topography" title="Link to this heading">#</a></h3>
-<p>Holds the current elevation profile. Collects and applies updates from all other processes (erosion, uplift, sea-level reference) at each time step.</p>
+<p>Holds the current elevation profile. Collects and applies updates from all other processes (erosion, uplift, cliff) at each time step.</p>
 </section>
 </section>
 <section id="ready-to-use-models">
@@ -565,8 +566,6 @@
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;xsimlab.Model (8 processes, 14 inputs)&gt;
-uplift
-    U                        [in] Uplift rate in (mm / yr)
 sea_level
     mode                     [in] Option : Static, Fluctuating, Flu...
     current                  [in] Final sea level elevation of the ...
@@ -578,12 +577,14 @@ grid
 initZ
     slope                    [in] initial terrain slope
     slope2                   [in] in case of slope break, shallower...
+erosion_mode2
+    R_weathering             [in] Retreat rate by weathering, m/yr
+uplift
+    U                        [in] Uplift rate in (mm / yr)
 erosion_mode1
     wave_height              [in]
     wave_period              [in]
     Bc                       [in]
-erosion_mode2
-    R_weathering             [in] Retreat rate by weathering, m/yr
 Cliff
     C_cliff                  [in] sensitivity of cliff height consi...
 topo
@@ -602,7 +603,7 @@ topo
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/2ea0b06ce364bda0e5709b0755ea2e00b1d477d9a4230d974fea4e14e12e99b9.png" src="_images/2ea0b06ce364bda0e5709b0755ea2e00b1d477d9a4230d974fea4e14e12e99b9.png" />
+<img alt="_images/a7df03baf8d84f72c855bf8ef20f17b5fe18fd9e195550db99348beac30af5e5.png" src="_images/a7df03baf8d84f72c855bf8ef20f17b5fe18fd9e195550db99348beac30af5e5.png" />
 </div>
 </div>
 <div class="cell docutils container">
@@ -612,7 +613,7 @@ topo
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/5bcfc53c90ecd2dc0100ac88c4eb3501a1e2ea3a719d7ca3c6a5a22e1264255d.png" src="_images/5bcfc53c90ecd2dc0100ac88c4eb3501a1e2ea3a719d7ca3c6a5a22e1264255d.png" />
+<img alt="_images/91e715c64c591c7779471c595abbba866240c529166c21ebdee8c7f50251d790.png" src="_images/91e715c64c591c7779471c595abbba866240c529166c21ebdee8c7f50251d790.png" />
 </div>
 </div>
 <div class="cell docutils container">
@@ -622,7 +623,7 @@ topo
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/b974149afd1cf18640cb375d84e0a0f7a5217562881b980b5e068d3ea447197b.png" src="_images/b974149afd1cf18640cb375d84e0a0f7a5217562881b980b5e068d3ea447197b.png" />
+<img alt="_images/16091e179d5d6ac7d3bc2756bd997f12b0b5460019adbc3d0f3fda34a31228b6.png" src="_images/16091e179d5d6ac7d3bc2756bd997f12b0b5460019adbc3d0f3fda34a31228b6.png" />
 </div>
 </div>
 </section>
