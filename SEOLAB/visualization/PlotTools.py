@@ -26,11 +26,13 @@ def find_terrace(x, elev, W_thres, H_thres, slope_thres, win=11):
     -------
     list of index arrays, one per detected terrace (empty array if none found)
     """
-    k   = np.ones(win, float) / win
-    z_s = np.convolve(elev, k, mode='same')
+    z_s = uniform_filter1d(elev, size=win, mode='nearest')
     slope = np.degrees(np.arctan(np.abs(np.gradient(z_s, x))))
 
-    flat_idx = np.flatnonzero(np.abs(slope) <= slope_thres)
+    half_win = win // 2
+
+    flat_idx = np.flatnonzero((np.abs(slope) <= slope_thres))
+
     if flat_idx.size == 0:
         return np.empty(0, dtype=int)
 

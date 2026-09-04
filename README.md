@@ -19,7 +19,7 @@ pip install SEOLAB
 
 ## Documentation
 
-Full tutorials are available at: https://GoldDH.github.io/SEOLAB
+Full tutorials are available at: https://github.com/GoldDH/SEOLAB
 
 ## Quick Start
 
