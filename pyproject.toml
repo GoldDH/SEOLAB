@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "SEOLAB"
-version = "0.1.0"
+version = "0.1.1"
 description = "Seashore Erosion modelling framework built in xarray-simLAB"
 readme = "README.md"
 license = { text = "MIT" }

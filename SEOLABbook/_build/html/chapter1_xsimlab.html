@@ -182,8 +182,9 @@
 <li class="toctree-l1"><a class="reference internal" href="processes/Grid.html">Grid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="processes/InitialTopo.html">InitialTopo</a></li>
 <li class="toctree-l1"><a class="reference internal" href="processes/SLcurve.html">SLcurve</a></li>
-<li class="toctree-l1"><a class="reference internal" href="processes/Topography.html">Topography</a></li>
+<li class="toctree-l1"><a class="reference internal" href="processes/Cliff.html">Cliff</a></li>
 <li class="toctree-l1"><a class="reference internal" href="processes/Uplift.html">Uplift</a></li>
+<li class="toctree-l1"><a class="reference internal" href="processes/Topography.html">Topography</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Visualization code</span></p>
 <ul class="nav bd-sidenav">
@@ -386,19 +387,14 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-are-variables">What are Variables?</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#building-a-model">Building a Model</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-toy-model">Example: Toy Model</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#model">Model</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-are-model">What are model?</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualizing-the-model">Visualizing the Model</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dataset-to-run-a-model">Dataset to Run a Model</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#running-with-an-xarray-dataset">Running with an xarray.Dataset</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-xsimlab-executes-processes-and-steps">How xsimlab Executes Processes and Steps</a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#q-a">Q&amp;A</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-the-class-functions-pattern">Why the class + functions pattern?</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-xs-model-name-pre-defined-process">Why <code class="docutils literal notranslate"><span class="pre">xs.Model({'name':</span> <span class="pre">pre-defined</span> <span class="pre">process})</span></code>?</a></li>
 </ul>
 </li>
 </ul>
@@ -427,13 +423,13 @@
 <ul class="simple">
 <li><p>The execution order of processes</p></li>
 <li><p>Passing variables between them</p></li>
-<li><p>Time stepping and hooks (<code class="docutils literal notranslate"><span class="pre">initialize</span></code>, <code class="docutils literal notranslate"><span class="pre">run_step</span></code>, <code class="docutils literal notranslate"><span class="pre">finalize</span></code>)</p></li>
+<li><p>Time stepping and the four run stages (<code class="docutils literal notranslate"><span class="pre">initialize</span></code>, <code class="docutils literal notranslate"><span class="pre">run_step</span></code>, <code class="docutils literal notranslate"><span class="pre">finalize_step</span></code>, <code class="docutils literal notranslate"><span class="pre">finalize</span></code>)</p></li>
 <li><p>Storing outputs as a new <code class="docutils literal notranslate"><span class="pre">xarray.Dataset</span></code></p></li>
 </ul>
 <p>With a model built this way, instead of manually managing time loops and function calls, you:</p>
 <ul class="simple">
 <li><p>Define processes with <code class="docutils literal notranslate"><span class="pre">&#64;xs.process</span></code></p></li>
-<li><p>Within the process, declare <code class="docutils literal notranslate"><span class="pre">run_step</span></code> of task to be repeated done by the timestep.</p></li>
+<li><p>Declare the task to be repeated at each timestep inside <code class="docutils literal notranslate"><span class="pre">run_step</span></code></p></li>
 <li><p>Declare model variables with <code class="docutils literal notranslate"><span class="pre">xs.variable</span></code> or <code class="docutils literal notranslate"><span class="pre">xs.index</span></code></p></li>
 <li><p>Combine processes into a <code class="docutils literal notranslate"><span class="pre">Model</span></code></p></li>
 <li><p>Feed an xarray.Dataset to <code class="docutils literal notranslate"><span class="pre">ds.xsimlab.run(model=...)</span></code></p></li>
@@ -455,7 +451,7 @@
 <section id="what-is-a-process">
 <h3>What is a Process?<a class="headerlink" href="#what-is-a-process" title="Link to this heading">#</a></h3>
 <p>In xsimlab, you can modularize any computational task into a <strong>process</strong>.</p>
-<p>A process is a small, self-contained component of a model, defined as a Python class. Below are just an example — you don’t need to understand the details yet.</p>
+<p>A process is a small, self-contained component of a model, defined as a Python class. Below is an example — you don’t need to understand the details yet.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nd">@xs</span><span class="o">.</span><span class="n">process</span>
@@ -478,14 +474,16 @@
 <li><p><code class="docutils literal notranslate"><span class="pre">xs.variable(...)</span></code> / <code class="docutils literal notranslate"><span class="pre">xs.index(...)</span></code> tell the framework:</p>
 <ul>
 <li><p>what dimensions/coordinates a variable has</p></li>
-<li><p>whether it is input, output, or static</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">intent</span></code>: whether it is input (<code class="docutils literal notranslate"><span class="pre">'in'</span></code>), output (<code class="docutils literal notranslate"><span class="pre">'out'</span></code>), or state (<code class="docutils literal notranslate"><span class="pre">'inout'</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">static</span></code>: whether the value is fixed for the whole simulation and cannot change at runtime (a separate property from <code class="docutils literal notranslate"><span class="pre">intent</span></code>)</p></li>
 </ul>
 </li>
-<li><p>Methods:</p>
+<li><p>A model run has <strong>four</strong> stages, each optional to implement:</p>
 <ul>
 <li><p><code class="docutils literal notranslate"><span class="pre">initialize(self)</span></code> → called <strong>once</strong> at the beginning</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">run_step(self)</span></code> → called at <strong>each simulation step</strong></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">finalize(self)</span></code> → called <strong>once</strong> at the end</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">finalize_step(self)</span></code> → called <strong>at each simulation step</strong>, right after <code class="docutils literal notranslate"><span class="pre">run_step</span></code> on all processes — useful for aggregating values produced by other processes during this step</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">finalize(self)</span></code> → called <strong>once</strong> at the end (always runs, even if an earlier stage raised an exception)</p></li>
 </ul>
 </li>
 </ul>
@@ -514,20 +512,19 @@
 </table>
 </div>
 <p><strong>Variable ownership (<code class="docutils literal notranslate"><span class="pre">inout</span></code> matters)</strong></p>
-<p>In xsimlab, every variable has a single owner: the process responsible for writing/updating it. A common pattern for multiple processes affecting the same field:</p>
+<p>In xsimlab, every variable has a single owner: the process responsible for writing/updating it. This is enforced by the framework — a <code class="docutils literal notranslate"><span class="pre">foreign</span></code> variable (a reference to a variable declared in another process) cannot have <code class="docutils literal notranslate"><span class="pre">intent='inout'</span></code>, and only one process in a model may declare <code class="docutils literal notranslate"><span class="pre">intent='out'</span></code> for a given variable. A common pattern for multiple processes affecting the same field:</p>
 <ul class="simple">
 <li><p>Each process outputs a <strong>contribution</strong> (e.g., <code class="docutils literal notranslate"><span class="pre">delta_elevation</span></code>) as an <code class="docutils literal notranslate"><span class="pre">out</span></code> variable</p></li>
-<li><p>A dedicated “state update” process (e.g., <code class="docutils literal notranslate"><span class="pre">Topography</span></code>) <strong>owns</strong> the <code class="docutils literal notranslate"><span class="pre">inout</span></code> state and combines the contributions</p></li>
+<li><p>A dedicated “state update” process (e.g., <code class="docutils literal notranslate"><span class="pre">Topography</span></code>) <strong>owns</strong> the <code class="docutils literal notranslate"><span class="pre">inout</span></code> state and combines the contributions — typically using a <strong>group variable</strong> (<code class="docutils literal notranslate"><span class="pre">xs.group</span></code>), which collects the outputs of every process that belongs to the same group without needing to hard-code a reference to each one individually</p></li>
 </ul>
 </section>
 </section>
-<section id="building-a-model">
-<h2>Building a Model<a class="headerlink" href="#building-a-model" title="Link to this heading">#</a></h2>
-<p>We can build a model by assembling several processes into an <code class="docutils literal notranslate"><span class="pre">xs.Model</span></code>.</p>
-</section>
-<section id="example-toy-model">
-<h2>Example: Toy Model<a class="headerlink" href="#example-toy-model" title="Link to this heading">#</a></h2>
-<p>The following example demonstrates the full workflow with a minimal four-process model.</p>
+<section id="model">
+<h2>Model<a class="headerlink" href="#model" title="Link to this heading">#</a></h2>
+<section id="what-are-model">
+<h3>What are model?<a class="headerlink" href="#what-are-model" title="Link to this heading">#</a></h3>
+<p>In xsimlab, a model is an assemblage of processes. You pick the processes you want to include and pass them to xsimlab, which then resolves the connection and execution order automatically.</p>
+<p>The following example demonstrates the workflow for building a model with a minimal four-process toy example.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nd">@xs</span><span class="o">.</span><span class="n">process</span>
@@ -544,8 +541,8 @@
 </div>
 </div>
 </div>
-<p>Index variable, x is declared differently from other normal variables. <br />
-Also, note that the variable <code class="docutils literal notranslate"><span class="pre">in1</span></code> should be fed into the process and <code class="docutils literal notranslate"><span class="pre">out1</span></code> is generated as a result of <code class="docutils literal notranslate"><span class="pre">Process1</span></code>.</p>
+<p>Variables are declared at the top of each process class. When declaring a variable, you can specify its characteristics such as intent, default value, and description.</p>
+<p>Note that index variables (like <code class="docutils literal notranslate"><span class="pre">x</span></code>) are declared differently from regular variables using <code class="docutils literal notranslate"><span class="pre">xs.index</span></code>. Also, <code class="docutils literal notranslate"><span class="pre">in1</span></code> and <code class="docutils literal notranslate"><span class="pre">n</span></code> are inputs that must be provided by the user, while <code class="docutils literal notranslate"><span class="pre">out1</span></code> is computed and written by <code class="docutils literal notranslate"><span class="pre">Process1</span></code>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nd">@xs</span><span class="o">.</span><span class="n">process</span>
@@ -560,33 +557,35 @@ Also, note that the variable <code class="docutils literal notranslate"><span cl
 </div>
 </div>
 </div>
-<p>Variable <code class="docutils literal notranslate"><span class="pre">out1</span></code> which was result of <code class="docutils literal notranslate"><span class="pre">Process1</span></code> is imported and used like a variable of <code class="docutils literal notranslate"><span class="pre">intent</span> <span class="pre">=</span> <span class="pre">in</span></code> in the <code class="docutils literal notranslate"><span class="pre">Process2</span></code></p>
+<p>Variable <code class="docutils literal notranslate"><span class="pre">out1</span></code> which was result of <code class="docutils literal notranslate"><span class="pre">Process1</span></code> is imported (using <code class="docutils literal notranslate"><span class="pre">xs.foreign</span></code>) and used like a variable of <code class="docutils literal notranslate"><span class="pre">intent</span> <span class="pre">=</span> <span class="pre">in</span></code> in the <code class="docutils literal notranslate"><span class="pre">Process2</span></code></p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nd">@xs</span><span class="o">.</span><span class="n">process</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Process3</span><span class="p">:</span>
-    <span class="n">in2</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">variable</span><span class="p">(</span><span class="n">intent</span><span class="o">=</span><span class="s1">&#39;in&#39;</span><span class="p">)</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">foreign</span><span class="p">(</span><span class="n">Process1</span><span class="p">,</span> <span class="s1">&#39;x&#39;</span><span class="p">)</span>
+    <span class="n">in2</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">variable</span><span class="p">(</span><span class="n">intent</span><span class="o">=</span><span class="s1">&#39;in&#39;</span><span class="p">)</span> <span class="c1"># input parameter</span>
     <span class="n">params1</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">variable</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
     <span class="n">out3</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">variable</span><span class="p">(</span><span class="n">dims</span> <span class="o">=</span> <span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="n">intent</span><span class="o">=</span><span class="s1">&#39;out&#39;</span><span class="p">)</span>
 
     <span class="nd">@xs</span><span class="o">.</span><span class="n">runtime</span><span class="p">(</span><span class="n">args</span><span class="o">=</span><span class="s1">&#39;step_delta&#39;</span><span class="p">)</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">run_step</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dt</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">out3</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">in2</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">params1</span> <span class="o">*</span> <span class="n">dt</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">out3</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">in2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">)</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">params1</span> <span class="o">*</span> <span class="n">dt</span>
 </pre></div>
 </div>
 </div>
 </div>
+<p>Here, note that <code class="docutils literal notranslate"><span class="pre">in2</span></code> and <code class="docutils literal notranslate"><span class="pre">params1</span></code> are additional input parameters that must be provided by the user.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nd">@xs</span><span class="o">.</span><span class="n">process</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Process4</span><span class="p">:</span>
-    <span class="n">out1</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">foreign</span><span class="p">(</span><span class="n">Process1</span><span class="p">,</span> <span class="s1">&#39;out1&#39;</span><span class="p">)</span>  <span class="c1"># read from Process1</span>
-    <span class="n">out2</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">foreign</span><span class="p">(</span><span class="n">Process2</span><span class="p">,</span> <span class="s1">&#39;out2&#39;</span><span class="p">)</span>  <span class="c1"># read from Process2</span>
+    <span class="n">out1</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">foreign</span><span class="p">(</span><span class="n">Process1</span><span class="p">,</span> <span class="s1">&#39;out1&#39;</span><span class="p">)</span>  
+    <span class="n">out2</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">foreign</span><span class="p">(</span><span class="n">Process2</span><span class="p">,</span> <span class="s1">&#39;out2&#39;</span><span class="p">)</span>  
     <span class="n">out3</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">foreign</span><span class="p">(</span><span class="n">Process3</span><span class="p">,</span> <span class="s1">&#39;out3&#39;</span><span class="p">)</span>
     <span class="n">out4</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">variable</span><span class="p">(</span><span class="n">dims</span> <span class="o">=</span> <span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="n">intent</span><span class="o">=</span><span class="s1">&#39;out&#39;</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">initialize</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">out4</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">out1</span><span class="p">)</span>  <span class="c1"># 초기값 설정</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">out4</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">out1</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">finalize_step</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">out4</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">out1</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">out2</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">out3</span>
@@ -594,18 +593,21 @@ Also, note that the variable <code class="docutils literal notranslate"><span cl
 </div>
 </div>
 </div>
+<p><code class="docutils literal notranslate"><span class="pre">Process4</span></code> collects the outputs of all other processes and combines them into a single result <code class="docutils literal notranslate"><span class="pre">out4</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">finalize_step</span></code> is called after every process has finished its <code class="docutils literal notranslate"><span class="pre">run_step</span></code> for this timestep. This guarantees that <code class="docutils literal notranslate"><span class="pre">out1</span></code>, <code class="docutils literal notranslate"><span class="pre">out2</span></code>, and <code class="docutils literal notranslate"><span class="pre">out3</span></code> are all up to date before <code class="docutils literal notranslate"><span class="pre">Process4</span></code> reads them.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">model_example</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">Model</span><span class="p">({</span>
-    <span class="s1">&#39;bubble1&#39;</span><span class="p">:</span> <span class="n">Process1</span><span class="p">,</span>
-    <span class="s1">&#39;bubble2&#39;</span><span class="p">:</span> <span class="n">Process2</span><span class="p">,</span>
-    <span class="s1">&#39;bubble3&#39;</span><span class="p">:</span> <span class="n">Process3</span><span class="p">,</span>
-    <span class="s1">&#39;bubble4&#39;</span><span class="p">:</span> <span class="n">Process4</span>
+    <span class="s1">&#39;component 1&#39;</span><span class="p">:</span> <span class="n">Process1</span><span class="p">,</span>
+    <span class="s1">&#39;component 2&#39;</span><span class="p">:</span> <span class="n">Process2</span><span class="p">,</span>
+    <span class="s1">&#39;component 3&#39;</span><span class="p">:</span> <span class="n">Process3</span><span class="p">,</span>
+    <span class="s1">&#39;component 4&#39;</span><span class="p">:</span> <span class="n">Process4</span>
 <span class="p">})</span>
 </pre></div>
 </div>
 </div>
 </div>
+</section>
 <section id="visualizing-the-model">
 <h3>Visualizing the Model<a class="headerlink" href="#visualizing-the-model" title="Link to this heading">#</a></h3>
 <p>One advantage of building a model in xsimlab is that we can <strong>visualize the model structure</strong> before running any simulation. This lets you verify that the processes are connected in the intended order.</p>
@@ -617,20 +619,10 @@ Also, note that the variable <code class="docutils literal notranslate"><span cl
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/e9a12a4f90363318595513b29bd84001b5c34f782ab36eddfdbdedb2d106a9f2.png" src="_images/e9a12a4f90363318595513b29bd84001b5c34f782ab36eddfdbdedb2d106a9f2.png" />
+<img alt="_images/5f26c2520bb04736860adbab13574ef399d626366e155dfa8883932f03efceb6.png" src="_images/5f26c2520bb04736860adbab13574ef399d626366e155dfa8883932f03efceb6.png" />
 </div>
 </div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Show input variable origins</span>
-<span class="n">model_example</span><span class="o">.</span><span class="n">visualize</span><span class="p">(</span><span class="n">show_inputs</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<img alt="_images/f1c8c149dcb4ca8d83f72ea62347b44a71921273ddf8efde458858eedd80b60a.png" src="_images/f1c8c149dcb4ca8d83f72ea62347b44a71921273ddf8efde458858eedd80b60a.png" />
-</div>
-</div>
+<p>There are options that you can choose when you visualize the model structure. please check the <a class="reference external" href="https://xarray-simlab.readthedocs.io/en/latest/inspect_model.html#visualize-models-as-graphs">xarray-simlab</a> for more detail</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Show all variable names</span>
@@ -639,7 +631,7 @@ Also, note that the variable <code class="docutils literal notranslate"><span cl
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/b3141d8d4460cd1619ed57c98eee77298e79de9941398e8e8bd443ad4d186676.png" src="_images/b3141d8d4460cd1619ed57c98eee77298e79de9941398e8e8bd443ad4d186676.png" />
+<img alt="_images/905294c5cc03d987de6098f3dd5a5eb8937eeecd57bc09c6d5e92990a313235f.png" src="_images/905294c5cc03d987de6098f3dd5a5eb8937eeecd57bc09c6d5e92990a313235f.png" />
 </div>
 </div>
 </section>
@@ -664,28 +656,49 @@ Also, note that the variable <code class="docutils literal notranslate"><span cl
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># %create_setup model_example</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">xsimlab</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xs</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">xsimlab</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xs</span>
 
 <span class="n">ds_in</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">create_setup</span><span class="p">(</span>
     <span class="n">model</span><span class="o">=</span><span class="n">model_example</span><span class="p">,</span>
     <span class="n">clocks</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;time&#39;</span><span class="p">:</span> <span class="n">time_array</span><span class="p">,</span>
             <span class="s1">&#39;otime&#39;</span><span class="p">:</span> <span class="n">otime_array</span><span class="p">},</span>
-    <span class="n">master_clock</span><span class="o">=</span> <span class="s1">&#39;time&#39;</span><span class="p">,</span> 
+    <span class="n">master_clock</span><span class="o">=</span> <span class="s1">&#39;time&#39;</span><span class="p">,</span>
     <span class="n">input_vars</span><span class="o">=</span><span class="p">{</span>
-        <span class="s1">&#39;bubble1__in1&#39;</span><span class="p">:</span> <span class="mf">3.0</span><span class="p">,</span>
-        <span class="s1">&#39;bubble1__n&#39;</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span>
-        <span class="s1">&#39;bubble3__in2&#39;</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
-        <span class="s1">&#39;bubble3__params1&#39;</span><span class="p">:</span> <span class="mf">2.0</span><span class="p">,</span>
+        <span class="s1">&#39;component 1__in1&#39;</span><span class="p">:</span> <span class="mf">3.0</span><span class="p">,</span>
+        <span class="s1">&#39;component 1__n&#39;</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span>
+        <span class="s1">&#39;component 3__in2&#39;</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
+        <span class="s1">&#39;component 3__params1&#39;</span><span class="p">:</span> <span class="mf">2.0</span><span class="p">,</span>
     <span class="p">},</span>
     <span class="n">output_vars</span><span class="o">=</span><span class="p">{</span>
-        <span class="s1">&#39;bubble2__out2&#39;</span><span class="p">:</span> <span class="s1">&#39;time&#39;</span><span class="p">,</span>  <span class="c1"># variables during the calculation can be also saved.</span>
-        <span class="s1">&#39;bubble4__out4&#39;</span><span class="p">:</span> <span class="s1">&#39;otime&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;component 2__out2&#39;</span><span class="p">:</span> <span class="s1">&#39;time&#39;</span><span class="p">,</span>  <span class="c1"># variables during the calculation can be also saved.</span>
+        <span class="s1">&#39;component 4__out4&#39;</span><span class="p">:</span> <span class="s1">&#39;otime&#39;</span><span class="p">,</span>
     <span class="p">}</span>
 <span class="p">)</span>
 </pre></div>
 </div>
 </div>
+</div>
+<p>However, you don’t need to fill this in manually. Using the <code class="docutils literal notranslate"><span class="pre">%create_setup</span></code> magic command (loaded in the first cell with <code class="docutils literal notranslate"><span class="pre">%load_ext</span> <span class="pre">xsimlab.ipython</span></code>), the template is generated automatically.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">%</span><span class="n">create_setup</span> <span class="n">model_example</span>
+</pre></div>
+</div>
+<p>Running this cell will create this</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># %create_setup model_example</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">xsimlab</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xs</span>
+
+<span class="n">ds_in</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">create_setup</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">=</span><span class="n">model_example</span><span class="p">,</span>
+    <span class="n">clocks</span><span class="o">=</span><span class="p">{},</span>
+    <span class="n">input_vars</span><span class="o">=</span><span class="p">{</span>
+        <span class="s1">&#39;component 1__in1&#39;</span><span class="p">:</span> <span class="p">,</span>
+        <span class="s1">&#39;component 1__n&#39;</span><span class="p">:</span> <span class="p">,</span>
+        <span class="s1">&#39;component 3__in2&#39;</span><span class="p">:</span> <span class="p">,</span>
+        <span class="s1">&#39;component 3__params1&#39;</span><span class="p">:</span> <span class="p">,</span>
+    <span class="p">},</span>
+    <span class="n">output_vars</span><span class="o">=</span><span class="p">{}</span>
+<span class="p">)</span>
+</pre></div>
 </div>
 </section>
 <section id="running-with-an-xarray-dataset">
@@ -1063,18 +1076,18 @@ dl.xr-attrs {
   fill: currentColor;
 }
 </style><pre class='xr-text-repr-fallback'>&lt;xarray.Dataset&gt;
-Dimensions:           (time: 10, x: 5, otime: 5)
+Dimensions:               (time: 10, x: 5, otime: 5)
 Coordinates:
-  * otime             (otime) int64 0 2 4 6 8
-  * time              (time) int64 0 1 2 3 4 5 6 7 8 9
-  * x                 (x) float64 nan 1.0 2.0 3.0 4.0
+  * otime                 (otime) int64 0 2 4 6 8
+  * time                  (time) int64 0 1 2 3 4 5 6 7 8 9
+  * x                     (x) float64 nan 1.0 2.0 3.0 4.0
 Data variables:
-    bubble1__in1      float64 3.0
-    bubble1__n        int64 5
-    bubble2__out2     (time, x) float64 6.0 6.0 6.0 6.0 6.0 ... 6.0 6.0 6.0 6.0
-    bubble3__in2      float64 1.0
-    bubble3__params1  float64 2.0
-    bubble4__out4     (otime, x) float64 0.0 0.0 0.0 0.0 ... 11.0 11.0 11.0 11.0</pre><div class='xr-wrap' style='display:none'><div class='xr-header'><div class='xr-obj-type'>xarray.Dataset</div></div><ul class='xr-sections'><li class='xr-section-item'><input id='section-a29eced8-9080-4c2f-bd46-5cea4a9647ec' class='xr-section-summary-in' type='checkbox' disabled ><label for='section-a29eced8-9080-4c2f-bd46-5cea4a9647ec' class='xr-section-summary'  title='Expand/collapse section'>Dimensions:</label><div class='xr-section-inline-details'><ul class='xr-dim-list'><li><span class='xr-has-index'>time</span>: 10</li><li><span class='xr-has-index'>x</span>: 5</li><li><span class='xr-has-index'>otime</span>: 5</li></ul></div><div class='xr-section-details'></div></li><li class='xr-section-item'><input id='section-676738a9-ccef-44b7-8725-b3f156c68258' class='xr-section-summary-in' type='checkbox'  checked><label for='section-676738a9-ccef-44b7-8725-b3f156c68258' class='xr-section-summary' >Coordinates: <span>(3)</span></label><div class='xr-section-inline-details'></div><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>otime</span></div><div class='xr-var-dims'>(otime)</div><div class='xr-var-dtype'>int64</div><div class='xr-var-preview xr-preview'>0 2 4 6 8</div><input id='attrs-5fbf5813-0eae-45aa-b384-7b6092f76264' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-5fbf5813-0eae-45aa-b384-7b6092f76264' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-49a3fa80-ec6c-45cb-8456-ba2029187b8a' class='xr-var-data-in' type='checkbox'><label for='data-49a3fa80-ec6c-45cb-8456-ba2029187b8a' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>__xsimlab_output_clock__ :</span></dt><dd>1</dd></dl></div><div class='xr-var-data'><pre>array([0, 2, 4, 6, 8])</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>time</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>int64</div><div class='xr-var-preview xr-preview'>0 1 2 3 4 5 6 7 8 9</div><input id='attrs-4ef73c44-3be0-4229-8bcc-a827a9b76f09' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-4ef73c44-3be0-4229-8bcc-a827a9b76f09' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-77111a88-9f3d-4283-876f-4c8f1297d702' class='xr-var-data-in' type='checkbox'><label for='data-77111a88-9f3d-4283-876f-4c8f1297d702' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>__xsimlab_master_clock__ :</span></dt><dd>1</dd><dt><span>__xsimlab_output_clock__ :</span></dt><dd>1</dd></dl></div><div class='xr-var-data'><pre>array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9])</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>x</span></div><div class='xr-var-dims'>(x)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>nan 1.0 2.0 3.0 4.0</div><input id='attrs-7b61063c-5fe1-477d-8bd9-f7bb6d58b979' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-7b61063c-5fe1-477d-8bd9-f7bb6d58b979' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-90c3fdea-7569-47f6-a967-76241e1d3845' class='xr-var-data-in' type='checkbox'><label for='data-90c3fdea-7569-47f6-a967-76241e1d3845' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array([nan,  1.,  2.,  3.,  4.])</pre></div></li></ul></div></li><li class='xr-section-item'><input id='section-e83b6150-f485-43ac-bceb-a360c1cea5cf' class='xr-section-summary-in' type='checkbox'  checked><label for='section-e83b6150-f485-43ac-bceb-a360c1cea5cf' class='xr-section-summary' >Data variables: <span>(6)</span></label><div class='xr-section-inline-details'></div><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span>bubble1__in1</span></div><div class='xr-var-dims'>()</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>3.0</div><input id='attrs-23ac125f-c726-44cb-9e7d-43f957634237' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-23ac125f-c726-44cb-9e7d-43f957634237' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-3935ec2a-f2a9-4fcc-9b2c-27cc5b25896a' class='xr-var-data-in' type='checkbox'><label for='data-3935ec2a-f2a9-4fcc-9b2c-27cc5b25896a' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>description :</span></dt><dd>Description will be shown in input setup and also in result</dd></dl></div><div class='xr-var-data'><pre>array(3.)</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>bubble1__n</span></div><div class='xr-var-dims'>()</div><div class='xr-var-dtype'>int64</div><div class='xr-var-preview xr-preview'>5</div><input id='attrs-4b7527f6-48db-4e51-a230-4a42fdb71fc6' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-4b7527f6-48db-4e51-a230-4a42fdb71fc6' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-db452576-d158-4dbf-996f-a3641a4bcee3' class='xr-var-data-in' type='checkbox'><label for='data-db452576-d158-4dbf-996f-a3641a4bcee3' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>description :</span></dt><dd>number of grid points</dd></dl></div><div class='xr-var-data'><pre>array(5)</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>bubble2__out2</span></div><div class='xr-var-dims'>(time, x)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>6.0 6.0 6.0 6.0 ... 6.0 6.0 6.0 6.0</div><input id='attrs-ee33e2b0-782e-4625-893e-10d4d222bfa8' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-ee33e2b0-782e-4625-893e-10d4d222bfa8' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-b05b0dbd-ca01-48d8-a1a9-99506a9a25f2' class='xr-var-data-in' type='checkbox'><label for='data-b05b0dbd-ca01-48d8-a1a9-99506a9a25f2' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array([[6., 6., 6., 6., 6.],
+    component 1__in1      float64 3.0
+    component 1__n        int64 5
+    component 2__out2     (time, x) float64 6.0 6.0 6.0 6.0 ... 6.0 6.0 6.0 6.0
+    component 3__in2      float64 1.0
+    component 3__params1  float64 2.0
+    component 4__out4     (otime, x) float64 0.0 0.0 0.0 0.0 ... 11.0 11.0 11.0</pre><div class='xr-wrap' style='display:none'><div class='xr-header'><div class='xr-obj-type'>xarray.Dataset</div></div><ul class='xr-sections'><li class='xr-section-item'><input id='section-2e046084-029a-4e87-97c2-b54e1e2b21e3' class='xr-section-summary-in' type='checkbox' disabled ><label for='section-2e046084-029a-4e87-97c2-b54e1e2b21e3' class='xr-section-summary'  title='Expand/collapse section'>Dimensions:</label><div class='xr-section-inline-details'><ul class='xr-dim-list'><li><span class='xr-has-index'>time</span>: 10</li><li><span class='xr-has-index'>x</span>: 5</li><li><span class='xr-has-index'>otime</span>: 5</li></ul></div><div class='xr-section-details'></div></li><li class='xr-section-item'><input id='section-87232dbc-5308-460e-9f67-cc00c9cc2f09' class='xr-section-summary-in' type='checkbox'  checked><label for='section-87232dbc-5308-460e-9f67-cc00c9cc2f09' class='xr-section-summary' >Coordinates: <span>(3)</span></label><div class='xr-section-inline-details'></div><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>otime</span></div><div class='xr-var-dims'>(otime)</div><div class='xr-var-dtype'>int64</div><div class='xr-var-preview xr-preview'>0 2 4 6 8</div><input id='attrs-0eb5654c-e1bb-472a-91f9-b4fb984cea73' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-0eb5654c-e1bb-472a-91f9-b4fb984cea73' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-9437337f-4e77-478b-b4a5-de2ff5b56e46' class='xr-var-data-in' type='checkbox'><label for='data-9437337f-4e77-478b-b4a5-de2ff5b56e46' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>__xsimlab_output_clock__ :</span></dt><dd>1</dd></dl></div><div class='xr-var-data'><pre>array([0, 2, 4, 6, 8])</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>time</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>int64</div><div class='xr-var-preview xr-preview'>0 1 2 3 4 5 6 7 8 9</div><input id='attrs-be57f9e5-5d09-40d9-b816-6350b0ad660a' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-be57f9e5-5d09-40d9-b816-6350b0ad660a' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-0dd6aea8-6fcd-4095-8bbf-881713ab248f' class='xr-var-data-in' type='checkbox'><label for='data-0dd6aea8-6fcd-4095-8bbf-881713ab248f' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>__xsimlab_master_clock__ :</span></dt><dd>1</dd><dt><span>__xsimlab_output_clock__ :</span></dt><dd>1</dd></dl></div><div class='xr-var-data'><pre>array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9])</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>x</span></div><div class='xr-var-dims'>(x)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>nan 1.0 2.0 3.0 4.0</div><input id='attrs-0576e557-8eab-4541-9ff3-360935989394' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-0576e557-8eab-4541-9ff3-360935989394' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-4a37a832-ab00-437e-a6f1-df5342d3a35c' class='xr-var-data-in' type='checkbox'><label for='data-4a37a832-ab00-437e-a6f1-df5342d3a35c' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array([nan,  1.,  2.,  3.,  4.])</pre></div></li></ul></div></li><li class='xr-section-item'><input id='section-39385dd2-0315-463a-9df3-5a8961cd5581' class='xr-section-summary-in' type='checkbox'  checked><label for='section-39385dd2-0315-463a-9df3-5a8961cd5581' class='xr-section-summary' >Data variables: <span>(6)</span></label><div class='xr-section-inline-details'></div><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span>component 1__in1</span></div><div class='xr-var-dims'>()</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>3.0</div><input id='attrs-60827a9c-f549-4c27-abbf-42f8fe295b68' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-60827a9c-f549-4c27-abbf-42f8fe295b68' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-8ba03024-b977-4dec-b310-f252dd02e6a7' class='xr-var-data-in' type='checkbox'><label for='data-8ba03024-b977-4dec-b310-f252dd02e6a7' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>description :</span></dt><dd>Description will be shown in input setup and also in result</dd></dl></div><div class='xr-var-data'><pre>array(3.)</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>component 1__n</span></div><div class='xr-var-dims'>()</div><div class='xr-var-dtype'>int64</div><div class='xr-var-preview xr-preview'>5</div><input id='attrs-50bf73aa-e410-47cf-ba33-01cad79207cd' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-50bf73aa-e410-47cf-ba33-01cad79207cd' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-6f857fa2-1823-4010-903d-7b5dfb0b59f9' class='xr-var-data-in' type='checkbox'><label for='data-6f857fa2-1823-4010-903d-7b5dfb0b59f9' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>description :</span></dt><dd>number of grid points</dd></dl></div><div class='xr-var-data'><pre>array(5)</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>component 2__out2</span></div><div class='xr-var-dims'>(time, x)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>6.0 6.0 6.0 6.0 ... 6.0 6.0 6.0 6.0</div><input id='attrs-efc38f4d-dc76-4fb2-8895-b0b1c018a8dd' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-efc38f4d-dc76-4fb2-8895-b0b1c018a8dd' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-c473d68a-135f-4fd1-87ca-f54194167807' class='xr-var-data-in' type='checkbox'><label for='data-c473d68a-135f-4fd1-87ca-f54194167807' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array([[6., 6., 6., 6., 6.],
        [6., 6., 6., 6., 6.],
        [6., 6., 6., 6., 6.],
        [6., 6., 6., 6., 6.],
@@ -1083,76 +1096,77 @@ Data variables:
        [6., 6., 6., 6., 6.],
        [6., 6., 6., 6., 6.],
        [6., 6., 6., 6., 6.],
-       [6., 6., 6., 6., 6.]])</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>bubble3__in2</span></div><div class='xr-var-dims'>()</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>1.0</div><input id='attrs-db10d06b-09f8-43d3-babd-8bba61ea4cfa' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-db10d06b-09f8-43d3-babd-8bba61ea4cfa' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-f94d7fe3-f3ea-437e-905a-3a576a0fa992' class='xr-var-data-in' type='checkbox'><label for='data-f94d7fe3-f3ea-437e-905a-3a576a0fa992' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array(1.)</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>bubble3__params1</span></div><div class='xr-var-dims'>()</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>2.0</div><input id='attrs-36e12648-ec90-4129-9325-4842e3981180' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-36e12648-ec90-4129-9325-4842e3981180' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-502d9b44-516e-43eb-8bbd-2e5616096e3f' class='xr-var-data-in' type='checkbox'><label for='data-502d9b44-516e-43eb-8bbd-2e5616096e3f' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array(2.)</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>bubble4__out4</span></div><div class='xr-var-dims'>(otime, x)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>0.0 0.0 0.0 0.0 ... 11.0 11.0 11.0</div><input id='attrs-e5305b20-d3c6-4288-903e-c50cd6c6e39f' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-e5305b20-d3c6-4288-903e-c50cd6c6e39f' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-55c6344b-0e01-44c6-90ad-3e99f98dc7d8' class='xr-var-data-in' type='checkbox'><label for='data-55c6344b-0e01-44c6-90ad-3e99f98dc7d8' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array([[ 0.,  0.,  0.,  0.,  0.],
+       [6., 6., 6., 6., 6.]])</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>component 3__in2</span></div><div class='xr-var-dims'>()</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>1.0</div><input id='attrs-f089f6ce-5e69-40e4-81a5-e141baaee2b0' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-f089f6ce-5e69-40e4-81a5-e141baaee2b0' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-3c552917-151d-40ce-ba69-138b8cd535f1' class='xr-var-data-in' type='checkbox'><label for='data-3c552917-151d-40ce-ba69-138b8cd535f1' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array(1.)</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>component 3__params1</span></div><div class='xr-var-dims'>()</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>2.0</div><input id='attrs-40abb4a1-23ff-41ce-88a8-459c676866f4' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-40abb4a1-23ff-41ce-88a8-459c676866f4' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-c15c8822-645d-46ee-bf90-393587dfb417' class='xr-var-data-in' type='checkbox'><label for='data-c15c8822-645d-46ee-bf90-393587dfb417' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array(2.)</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>component 4__out4</span></div><div class='xr-var-dims'>(otime, x)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>0.0 0.0 0.0 0.0 ... 11.0 11.0 11.0</div><input id='attrs-157e95eb-1b48-415e-8a55-4d2da1691f19' class='xr-var-attrs-in' type='checkbox' disabled><label for='attrs-157e95eb-1b48-415e-8a55-4d2da1691f19' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-92e60d81-3271-4b4b-8f79-b1ad038ec42d' class='xr-var-data-in' type='checkbox'><label for='data-92e60d81-3271-4b4b-8f79-b1ad038ec42d' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'></dl></div><div class='xr-var-data'><pre>array([[ 0.,  0.,  0.,  0.,  0.],
        [11., 11., 11., 11., 11.],
        [11., 11., 11., 11., 11.],
        [11., 11., 11., 11., 11.],
-       [11., 11., 11., 11., 11.]])</pre></div></li></ul></div></li><li class='xr-section-item'><input id='section-7803964d-8740-40df-b948-f79057c41ebd' class='xr-section-summary-in' type='checkbox'  ><label for='section-7803964d-8740-40df-b948-f79057c41ebd' class='xr-section-summary' >Indexes: <span>(3)</span></label><div class='xr-section-inline-details'></div><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-index-name'><div>otime</div></div><div class='xr-index-preview'>PandasIndex</div><div></div><input id='index-fc2a4adf-0aed-4244-8691-957f7bd8eafb' class='xr-index-data-in' type='checkbox'/><label for='index-fc2a4adf-0aed-4244-8691-957f7bd8eafb' title='Show/Hide index repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-index-data'><pre>PandasIndex(Int64Index([0, 2, 4, 6, 8], dtype=&#x27;int64&#x27;, name=&#x27;otime&#x27;))</pre></div></li><li class='xr-var-item'><div class='xr-index-name'><div>time</div></div><div class='xr-index-preview'>PandasIndex</div><div></div><input id='index-aa3eab9e-2d75-434c-9c2d-fd2b0a0e65d0' class='xr-index-data-in' type='checkbox'/><label for='index-aa3eab9e-2d75-434c-9c2d-fd2b0a0e65d0' title='Show/Hide index repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-index-data'><pre>PandasIndex(Int64Index([0, 1, 2, 3, 4, 5, 6, 7, 8, 9], dtype=&#x27;int64&#x27;, name=&#x27;time&#x27;))</pre></div></li><li class='xr-var-item'><div class='xr-index-name'><div>x</div></div><div class='xr-index-preview'>PandasIndex</div><div></div><input id='index-c9101589-9cb4-42a0-b962-dda21fc22bf4' class='xr-index-data-in' type='checkbox'/><label for='index-c9101589-9cb4-42a0-b962-dda21fc22bf4' title='Show/Hide index repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-index-data'><pre>PandasIndex(Float64Index([nan, 1.0, 2.0, 3.0, 4.0], dtype=&#x27;float64&#x27;, name=&#x27;x&#x27;))</pre></div></li></ul></div></li><li class='xr-section-item'><input id='section-23bc9131-b9e7-4e5b-b27f-9ed9231fae72' class='xr-section-summary-in' type='checkbox' disabled ><label for='section-23bc9131-b9e7-4e5b-b27f-9ed9231fae72' class='xr-section-summary'  title='Expand/collapse section'>Attributes: <span>(0)</span></label><div class='xr-section-inline-details'></div><div class='xr-section-details'><dl class='xr-attrs'></dl></div></li></ul></div></div></div></div>
+       [11., 11., 11., 11., 11.]])</pre></div></li></ul></div></li><li class='xr-section-item'><input id='section-23dd978a-2bb8-4a33-a33a-8a46a9f4bd2d' class='xr-section-summary-in' type='checkbox'  ><label for='section-23dd978a-2bb8-4a33-a33a-8a46a9f4bd2d' class='xr-section-summary' >Indexes: <span>(3)</span></label><div class='xr-section-inline-details'></div><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-index-name'><div>otime</div></div><div class='xr-index-preview'>PandasIndex</div><div></div><input id='index-201ba15a-0e43-4e09-9c91-4ef82c8a7223' class='xr-index-data-in' type='checkbox'/><label for='index-201ba15a-0e43-4e09-9c91-4ef82c8a7223' title='Show/Hide index repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-index-data'><pre>PandasIndex(Int64Index([0, 2, 4, 6, 8], dtype=&#x27;int64&#x27;, name=&#x27;otime&#x27;))</pre></div></li><li class='xr-var-item'><div class='xr-index-name'><div>time</div></div><div class='xr-index-preview'>PandasIndex</div><div></div><input id='index-f0fb6a01-95f8-433a-aaee-effdea00c684' class='xr-index-data-in' type='checkbox'/><label for='index-f0fb6a01-95f8-433a-aaee-effdea00c684' title='Show/Hide index repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-index-data'><pre>PandasIndex(Int64Index([0, 1, 2, 3, 4, 5, 6, 7, 8, 9], dtype=&#x27;int64&#x27;, name=&#x27;time&#x27;))</pre></div></li><li class='xr-var-item'><div class='xr-index-name'><div>x</div></div><div class='xr-index-preview'>PandasIndex</div><div></div><input id='index-f731f1e1-1bb0-4ebd-a209-4812529a3f4c' class='xr-index-data-in' type='checkbox'/><label for='index-f731f1e1-1bb0-4ebd-a209-4812529a3f4c' title='Show/Hide index repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-index-data'><pre>PandasIndex(Float64Index([nan, 1.0, 2.0, 3.0, 4.0], dtype=&#x27;float64&#x27;, name=&#x27;x&#x27;))</pre></div></li></ul></div></li><li class='xr-section-item'><input id='section-4ed7c8b3-c2eb-43dc-bdb2-6476851ca976' class='xr-section-summary-in' type='checkbox' disabled ><label for='section-4ed7c8b3-c2eb-43dc-bdb2-6476851ca976' class='xr-section-summary'  title='Expand/collapse section'>Attributes: <span>(0)</span></label><div class='xr-section-inline-details'></div><div class='xr-section-details'><dl class='xr-attrs'></dl></div></li></ul></div></div></div></div>
 </div>
 <section id="how-xsimlab-executes-processes-and-steps">
 <h3>How xsimlab Executes Processes and Steps<a class="headerlink" href="#how-xsimlab-executes-processes-and-steps" title="Link to this heading">#</a></h3>
 <p>When you call <code class="docutils literal notranslate"><span class="pre">ds_in.xsimlab.run(model=my_model)</span></code>, xsimlab follows a two-layer execution flow:</p>
 <p><strong>Layer 1: Process Order (Between Processes)</strong></p>
-<p>Every process runs in a specific order determined by variable dependencies. This ordering is <strong>automatic</strong> — xsimlab determines who needs whose variables.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="n">A</span><span class="p">)</span> <span class="n">Grid</span> <span class="o">-&gt;</span> <span class="p">(</span><span class="n">B</span><span class="p">)</span> <span class="n">InitialTopography</span> <span class="o">-&gt;</span> <span class="p">(</span><span class="n">C</span><span class="p">)</span> <span class="n">Erosion</span> <span class="o">-&gt;</span> <span class="p">(</span><span class="n">D</span><span class="p">)</span> <span class="n">Topography_update</span>
+<p>Every process runs in a specific order determined by variable dependencies (a directed acyclic graph, resolved via topological sorting). This ordering is <strong>automatic</strong> — xsimlab determines who needs whose variables, based on <code class="docutils literal notranslate"><span class="pre">intent</span></code> and <code class="docutils literal notranslate"><span class="pre">foreign</span></code> references.</p>
+<p>For our toy model, the order looks like this:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="n">A</span><span class="p">)</span> <span class="n">Component</span> <span class="mi">1</span> <span class="p">(</span><span class="n">Process1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="p">(</span><span class="n">B</span><span class="p">)</span> <span class="n">Component</span> <span class="mi">2</span> <span class="p">(</span><span class="n">Process2</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="p">(</span><span class="n">C</span><span class="p">)</span> <span class="n">Component</span> <span class="mi">3</span> <span class="p">(</span><span class="n">Process3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="p">(</span><span class="n">D</span><span class="p">)</span> <span class="n">Component</span> <span class="mi">4</span> <span class="p">(</span><span class="n">Process4</span><span class="p">)</span>
 </pre></div>
 </div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In the SEOLAB framework (Chapter 2), the same idea applies to a longer chain, e.g. <code class="docutils literal notranslate"><span class="pre">Grid</span> <span class="pre">-&gt;</span> <span class="pre">InitialTopo</span> <span class="pre">-&gt;</span> <span class="pre">Erosion</span> <span class="pre">-&gt;</span> <span class="pre">Topography</span></code>. The order is still resolved automatically from variable dependencies — you never need to specify it manually.</p>
+</div>
 <p><strong>Layer 2: Step Order (Inside Each Process)</strong></p>
-<p>Inside each process, steps always run in this order:</p>
+<p>Inside each process, stages always run in this order:</p>
 <ol class="arabic simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">initialize()</span></code> — called once at the start</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">run_step()</span></code> — called at each time step</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">finalize_step()</span></code> — called at each time step, after every process has run <code class="docutils literal notranslate"><span class="pre">run_step</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">finalize()</span></code> — called once at the end</p></li>
 </ol>
-<p>You don’t need to worry about this — xsimlab handles it automatically.</p>
-</section>
-</section>
-<section id="q-a">
-<h2>Q&amp;A<a class="headerlink" href="#q-a" title="Link to this heading">#</a></h2>
-<section id="why-the-class-functions-pattern">
-<h3>Why the class + functions pattern?<a class="headerlink" href="#why-the-class-functions-pattern" title="Link to this heading">#</a></h3>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Q&amp;A</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<h3 class="rubric" id="why-the-class-functions-pattern">Why the class + functions pattern?</h3>
 <ul class="simple">
-<li><p><strong>Anything that is part of the model state and time loop</strong> must live inside the process class as attributes + methods.</p></li>
-<li><p><strong>Helper functions</strong> that don’t need to be tracked as model variables (e.g. diagnostic functions, plotting helpers) are clearer as plain functions.</p></li>
+<li><p class="sd-card-text"><strong>Anything that is part of the model state and time loop</strong> must live inside the process class as attributes + methods.</p></li>
+<li><p class="sd-card-text"><strong>Helper functions</strong> that don’t need to be tracked as model variables (e.g. diagnostic functions, plotting helpers) are clearer as plain functions.</p></li>
 </ul>
-<p>So the pattern is:</p>
+<p class="sd-card-text">So the pattern is:</p>
 <ul class="simple">
-<li><p><strong>Class</strong> → tells xsimlab what the model is and how it evolves</p></li>
-<li><p><strong>Functions</strong> → tools you use around the model (e.g. plotting, diagnostics)</p></li>
+<li><p class="sd-card-text"><strong>Class</strong> → tells xsimlab what the model is and how it evolves</p></li>
+<li><p class="sd-card-text"><strong>Functions</strong> → tools you use around the model (e.g. plotting, diagnostics)</p></li>
 </ul>
-</section>
-<section id="why-xs-model-name-pre-defined-process">
-<h3>Why <code class="docutils literal notranslate"><span class="pre">xs.Model({'name':</span> <span class="pre">pre-defined</span> <span class="pre">process})</span></code>?<a class="headerlink" href="#why-xs-model-name-pre-defined-process" title="Link to this heading">#</a></h3>
-<p>xsimlab needs process <strong>names</strong> to:</p>
+<h3 class="rubric" id="why-xs-model-name-pre-defined-process">Why <code class="docutils literal notranslate"><span class="pre">xs.Model({'name':</span> <span class="pre">pre-defined</span> <span class="pre">process})</span></code>?</h3>
+<p class="sd-card-text">xsimlab needs process <strong>names</strong> to:</p>
 <ol class="arabic simple">
-<li><p>Attach them to the dataset</p></li>
-<li><p>Resolve variable namespaces (e.g. <code class="docutils literal notranslate"><span class="pre">erosion__rate</span></code> vs <code class="docutils literal notranslate"><span class="pre">weathering__rate</span></code>)</p></li>
-<li><p>Allow multiple instances of the same process</p></li>
-<li><p>Allow users to override parameters via <code class="docutils literal notranslate"><span class="pre">ds.xsimlab.run()</span></code></p></li>
-<li><p>Avoid variable name conflicts between processes</p></li>
+<li><p class="sd-card-text">Attach them to the dataset</p></li>
+<li><p class="sd-card-text">Resolve variable namespaces (e.g. <code class="docutils literal notranslate"><span class="pre">erosion__rate</span></code> vs <code class="docutils literal notranslate"><span class="pre">weathering__rate</span></code>)</p></li>
+<li><p class="sd-card-text">Allow multiple instances of the same process</p></li>
+<li><p class="sd-card-text">Allow users to override parameters via <code class="docutils literal notranslate"><span class="pre">ds.xsimlab.run()</span></code></p></li>
+<li><p class="sd-card-text">Avoid variable name conflicts between processes</p></li>
 </ol>
-<p>So the name (<code class="docutils literal notranslate"><span class="pre">'Grid'</span></code>, <code class="docutils literal notranslate"><span class="pre">'Topo'</span></code>, …) is an <strong>instance name</strong>, not the class itself.</p>
-<p><strong>Example: Multiple copies of the same process</strong></p>
+<p class="sd-card-text">So the name (<code class="docutils literal notranslate"><span class="pre">'Grid'</span></code>, <code class="docutils literal notranslate"><span class="pre">'Topo'</span></code>, …) is an <strong>instance name</strong>, not the class itself.</p>
+<p class="sd-card-text"><strong>Example: Multiple copies of the same process</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Both use the same class but represent different uplift zones</span>
 <span class="n">model</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">Model</span><span class="p">({</span>
     <span class="s1">&#39;uplift_left&#39;</span><span class="p">:</span> <span class="n">UpliftProcess</span><span class="p">,</span>
     <span class="s1">&#39;uplift_right&#39;</span><span class="p">:</span> <span class="n">UpliftProcess</span>
 <span class="p">})</span>
 
-<span class="c1"># Then you can set the parameters independently in the input dataset</span>
 <span class="n">ds_in</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">create_setup</span><span class="p">(</span>
     <span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="p">,</span>
     <span class="n">clocks</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;time&#39;</span><span class="p">:</span> <span class="n">time_array</span><span class="p">},</span>
     <span class="n">master_clock</span><span class="o">=</span><span class="s1">&#39;time&#39;</span><span class="p">,</span>
     <span class="n">input_vars</span><span class="o">=</span><span class="p">{</span>
-        <span class="s1">&#39;uplift_left__rate&#39;</span><span class="p">:</span> <span class="mf">0.001</span><span class="p">,</span>   <span class="c1"># &#39;instance name&#39; + &#39;__&#39; + &#39;variable name&#39;</span>
-        <span class="s1">&#39;uplift_right__rate&#39;</span><span class="p">:</span> <span class="mf">0.005</span><span class="p">,</span>  <span class="c1"># different values</span>
+        <span class="s1">&#39;uplift_left__rate&#39;</span><span class="p">:</span> <span class="mf">0.001</span><span class="p">,</span>
+        <span class="s1">&#39;uplift_right__rate&#39;</span><span class="p">:</span> <span class="mf">0.005</span><span class="p">,</span>
     <span class="p">},</span>
     <span class="o">...</span>
 <span class="p">)</span>
 </pre></div>
 </div>
-</section>
+</div>
+</details></section>
 </section>
 </section>
 
@@ -1228,19 +1242,14 @@ Data variables:
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-are-variables">What are Variables?</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#building-a-model">Building a Model</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-toy-model">Example: Toy Model</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#model">Model</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-are-model">What are model?</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualizing-the-model">Visualizing the Model</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dataset-to-run-a-model">Dataset to Run a Model</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#running-with-an-xarray-dataset">Running with an xarray.Dataset</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-xsimlab-executes-processes-and-steps">How xsimlab Executes Processes and Steps</a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#q-a">Q&amp;A</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-the-class-functions-pattern">Why the class + functions pattern?</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-xs-model-name-pre-defined-process">Why <code class="docutils literal notranslate"><span class="pre">xs.Model({'name':</span> <span class="pre">pre-defined</span> <span class="pre">process})</span></code>?</a></li>
 </ul>
 </li>
 </ul>
