@@ -27,7 +27,7 @@ def simple_model(dt, x, Bc_simple, elevation, wave_height, wave_period, sea_leve
         print('WARNING: Invalid shoreline or wavebase index, skipping erosion step.')
         return delta_damage, delta_elevation, i_shoreline # Do not modify if indices are invalid
         
-    delta_damage[i_shoreline] += Bc_simple * dt # for easier use, at the moment
-    # delta_damage[i_shoreline] += P_off * Bc_simple * dt
+    # delta_damage[i_shoreline] += Bc_simple * dt # for easier use, at the moment
+    delta_damage[i_shoreline] += P_off * Bc_simple * dt
     
     return delta_damage, delta_elevation, i_shoreline

@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -182,11 +182,16 @@
 <li class="toctree-l1"><a class="reference internal" href="processes/Grid.html">Grid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="processes/InitialTopo.html">InitialTopo</a></li>
 <li class="toctree-l1"><a class="reference internal" href="processes/SLcurve.html">SLcurve</a></li>
+<li class="toctree-l1"><a class="reference internal" href="processes/Simple.html">Simple</a></li>
+<li class="toctree-l1"><a class="reference internal" href="processes/Anderson.html">Anderson</a></li>
+<li class="toctree-l1"><a class="reference internal" href="processes/Scape.html">Scape</a></li>
+<li class="toctree-l1"><a class="reference internal" href="processes/Weathering.html">Weathering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="processes/Weathering_lognormal.html">Weathering_lognormal</a></li>
 <li class="toctree-l1"><a class="reference internal" href="processes/Cliff.html">Cliff</a></li>
 <li class="toctree-l1"><a class="reference internal" href="processes/Uplift.html">Uplift</a></li>
 <li class="toctree-l1"><a class="reference internal" href="processes/Topography.html">Topography</a></li>
 </ul>
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">Visualization code</span></p>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Visualization tool</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="codes_visualization.html">Visualization codes</a></li>
 </ul>
@@ -382,20 +387,24 @@
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#big-picture">Big Picture</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#main-building-blocks-processes">Main Building Blocks (Processes)</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#processes">Processes</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#grid">1. <span class="xref std std-doc">Grid</span></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#initialtopo">2. <span class="xref std std-doc">InitialTopo</span></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#slcurve">3. <span class="xref std std-doc">SLcurve</span></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#simple">4. <code class="docutils literal notranslate"><span class="pre">Simple</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#anderson">5. <code class="docutils literal notranslate"><span class="pre">Anderson</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#scape">6. <code class="docutils literal notranslate"><span class="pre">Scape</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#weathering">7. <code class="docutils literal notranslate"><span class="pre">Weathering</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cliff">8. <span class="xref std std-doc">Cliff</span></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#uplift">9. <span class="xref std std-doc">Uplift</span></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#topography">10. <span class="xref std std-doc">Topography</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#erosionmodel">4. <span class="xref std std-doc">ErosionModel</span></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#simple">4-1. <span class="xref std std-doc">Simple</span></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#anderson">4-2. <span class="xref std std-doc">Anderson</span></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#scape">4-3. <span class="xref std std-doc">Scape</span></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#weathering">4-4. <span class="xref std std-doc">Weathering</span></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#weathering-lognormal">4-5. <span class="xref std std-doc">Weathering_lognormal</span></a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ready-to-use-models">Ready-to-Use Models</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cliff">5. <span class="xref std std-doc">Cliff</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#uplift">6. <span class="xref std std-doc">Uplift</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#topography">7. <span class="xref std std-doc">Topography</span></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#models">Models</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#visualizing-the-model-structure">Visualizing the Model Structure</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-erosion-is-applied-to-the-topography">How Erosion is Applied to the Topography</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#delta-elevation-vertical-erosion-immediate"><code class="docutils literal notranslate"><span class="pre">delta_elevation</span></code> — Vertical erosion (immediate)</a></li>
@@ -418,17 +427,19 @@
 <h1>Chapter 2: SEOLAB Framework Tutorial<a class="headerlink" href="#chapter-2-seolab-framework-tutorial" title="Link to this heading">#</a></h1>
 <section id="big-picture">
 <h2>Big Picture<a class="headerlink" href="#big-picture" title="Link to this heading">#</a></h2>
-<p>This framework simulates the evolution of a rocky coastline under a prescribed sea-level history. It is built with xarray-simlab and structured as a set of modular processes connected into a workflow.</p>
+<p>This framework simulates the long-term evolution of a rocky coastline under a prescribed sea-level history. It is built on xarray-simlab as a set of modular processes connected into a workflow.</p>
 <p>The key idea is:</p>
 <blockquote>
 <div><p><strong>The model is a set of processes (small building blocks), connected together and run as a workflow.</strong></p>
 </div></blockquote>
-<p>All processes required to build a complete model are implemented and stored in the SEOLAB package. If you just want to run the model, you can skip the internal process definitions and focus on using it — without getting bogged down in the code. We also provide several ready-to-run models. To use one, you only need to adjust the input parameters and run the simulation.</p>
-<p>If you’d like to include your own model and use it within our framework, you can do that as well. This tutorial will also guide you through how to do so.</p>
+<p>Each process handles one part of the computation — setting the initial topography, prescribing wave conditions and sea level, applying erosion, updating the topography, and so on. All processes are available through the SEOLAB package and can be combined to build a complete model.</p>
+<p>We also provide several ready-to-run models. How to set them up and run them is covered in <a class="reference internal" href="chapter2-1_running.html"><span class="doc">Chapter 2-1</span></a>.</p>
+<p>If you’d like to plug in your own erosion model, <a class="reference internal" href="chapter3_expansion.html"><span class="doc">Chapter 3</span></a> walks you through how to do that.</p>
+<p>This chapter introduces the components — processes and models — included in SEOLAB.</p>
 </section>
-<section id="main-building-blocks-processes">
-<h2>Main Building Blocks (Processes)<a class="headerlink" href="#main-building-blocks-processes" title="Link to this heading">#</a></h2>
-<p>The framework is composed of the following <code class="docutils literal notranslate"><span class="pre">&#64;xs.process</span></code> classes, each responsible for one physical task:</p>
+<section id="processes">
+<h2>Processes<a class="headerlink" href="#processes" title="Link to this heading">#</a></h2>
+<p>The framework is composed of the following <code class="docutils literal notranslate"><span class="pre">&#64;xs.process</span></code> classes:</p>
 <section id="grid">
 <h3>1. <a class="reference internal" href="processes/Grid.html"><span class="doc">Grid</span></a><a class="headerlink" href="#grid" title="Link to this heading">#</a></h3>
 <p>Defines the 1D spatial grid along the profile: node spacing <code class="docutils literal notranslate"><span class="pre">dx</span></code>, total domain length <code class="docutils literal notranslate"><span class="pre">length</span></code>, and the spatial coordinate array <code class="docutils literal notranslate"><span class="pre">x</span></code>.</p>
@@ -446,12 +457,15 @@
 <li><p>Reconstructed sea-level curve from the literature (e.g., Bintanja; Spratt &amp; Lisiecki)</p></li>
 </ul>
 </section>
+<section id="erosionmodel">
+<h3>4. <a class="reference internal" href="processes/marine.html"><span class="doc">ErosionModel</span></a><a class="headerlink" href="#erosionmodel" title="Link to this heading">#</a></h3>
+<p>Base class for all erosion processes. Defines the shared interface — the variables each erosion model reads from other processes and the outputs it must produce.</p>
 <section id="simple">
-<h3>4. <code class="docutils literal notranslate"><span class="pre">Simple</span></code><a class="headerlink" href="#simple" title="Link to this heading">#</a></h3>
+<h4>4-1. <a class="reference internal" href="processes/Simple.html"><span class="doc">Simple</span></a><a class="headerlink" href="#simple" title="Link to this heading">#</a></h4>
 <p>Wave erosion model that produces a constant horizontal retreat rate of the shoreline (simple backwearing).</p>
 </section>
 <section id="anderson">
-<h3>5. <code class="docutils literal notranslate"><span class="pre">Anderson</span></code><a class="headerlink" href="#anderson" title="Link to this heading">#</a></h3>
+<h4>4-2. <a class="reference internal" href="processes/Anderson.html"><span class="doc">Anderson</span></a><a class="headerlink" href="#anderson" title="Link to this heading">#</a></h4>
 <p>Wave erosion model based on Anderson (1999):</p>
 <ul class="simple">
 <li><p>Both backwearing and downwearing components</p></li>
@@ -460,7 +474,7 @@
 </ul>
 </section>
 <section id="scape">
-<h3>6. <code class="docutils literal notranslate"><span class="pre">Scape</span></code><a class="headerlink" href="#scape" title="Link to this heading">#</a></h3>
+<h4>4-3. <a class="reference internal" href="processes/Scape.html"><span class="doc">Scape</span></a><a class="headerlink" href="#scape" title="Link to this heading">#</a></h4>
 <p>Wave erosion model based on Walkden and Hall (2005):</p>
 <ul class="simple">
 <li><p>Uses wave energy dissipation parameterized by the average platform slope</p></li>
@@ -468,24 +482,29 @@
 </ul>
 </section>
 <section id="weathering">
-<h3>7. <code class="docutils literal notranslate"><span class="pre">Weathering</span></code><a class="headerlink" href="#weathering" title="Link to this heading">#</a></h3>
+<h4>4-4. <a class="reference internal" href="processes/Weathering.html"><span class="doc">Weathering</span></a><a class="headerlink" href="#weathering" title="Link to this heading">#</a></h4>
 <p>Models mechanical weathering due to wetting-drying cycles and salt precipitation. Applies vertical erosion normal to all surfaces within the erosion range.</p>
 </section>
+<section id="weathering-lognormal">
+<h4>4-5. <a class="reference internal" href="processes/Weathering_lognormal.html"><span class="doc">Weathering_lognormal</span></a><a class="headerlink" href="#weathering-lognormal" title="Link to this heading">#</a></h4>
+<p>A weathering model using a lognormal erosion rate profile relative to mean sea level, with peak erosion in the upper intertidal zone. Accounts for the duration and frequency of drying events.</p>
+</section>
+</section>
 <section id="cliff">
-<h3>8. <a class="reference internal" href="processes/Cliff.html"><span class="doc">Cliff</span></a><a class="headerlink" href="#cliff" title="Link to this heading">#</a></h3>
+<h3>5. <a class="reference internal" href="processes/Cliff.html"><span class="doc">Cliff</span></a><a class="headerlink" href="#cliff" title="Link to this heading">#</a></h3>
 <p>Acts as the control tower of the erosion system. Collects cumulative erosion damage from all erosion processes and determines whether cliff retreat occurs in this timestep — and if so, by how many grid cells.</p>
 </section>
 <section id="uplift">
-<h3>9. <a class="reference internal" href="processes/Uplift.html"><span class="doc">Uplift</span></a><a class="headerlink" href="#uplift" title="Link to this heading">#</a></h3>
+<h3>6. <a class="reference internal" href="processes/Uplift.html"><span class="doc">Uplift</span></a><a class="headerlink" href="#uplift" title="Link to this heading">#</a></h3>
 <p>Applies vertical land motion through time.</p>
 </section>
 <section id="topography">
-<h3>10. <a class="reference internal" href="processes/Topography.html"><span class="doc">Topography</span></a><a class="headerlink" href="#topography" title="Link to this heading">#</a></h3>
-<p>Holds the current elevation profile. Collects and applies updates from all other processes (erosion, uplift, cliff) at each time step.</p>
+<h3>7. <a class="reference internal" href="processes/Topography.html"><span class="doc">Topography</span></a><a class="headerlink" href="#topography" title="Link to this heading">#</a></h3>
+<p>Holds the current elevation profile. Collects and applies updates from all other processes (erosion, uplift, cliff) at the end of each timestep.</p>
 </section>
 </section>
-<section id="ready-to-use-models">
-<h2>Ready-to-Use Models<a class="headerlink" href="#ready-to-use-models" title="Link to this heading">#</a></h2>
+<section id="models">
+<h2>Models<a class="headerlink" href="#models" title="Link to this heading">#</a></h2>
 <p>All processes are combined into pre-built model objects that you can import and use directly.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -530,35 +549,26 @@
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">xsimlab</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xs</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">SEOLAB.processes</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">SEOLAB.processes</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">Grid</span><span class="p">,</span> <span class="n">SLcurve</span><span class="p">,</span> <span class="n">InitialTopo</span><span class="p">,</span> <span class="n">Simple</span><span class="p">,</span> <span class="n">Weathering</span><span class="p">,</span> <span class="n">Topography</span><span class="p">,</span> <span class="n">Uplift</span><span class="p">,</span> <span class="n">Cliff</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Example: manually assembling model_simple_salt</span>
 <span class="n">model_simple_salt</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">Model</span><span class="p">({</span>
-    <span class="s1">&#39;grid&#39;</span><span class="p">:</span> <span class="n">Grid</span><span class="p">,</span>
-    <span class="s1">&#39;initT&#39;</span><span class="p">:</span> <span class="n">InitialTopo</span><span class="p">,</span>
-    <span class="s1">&#39;sea_level&#39;</span><span class="p">:</span> <span class="n">SLcurve</span><span class="p">,</span>
-    <span class="s1">&#39;erosion_mode1&#39;</span><span class="p">:</span> <span class="n">Simple</span><span class="p">,</span>
-    <span class="s1">&#39;erosion_mode2&#39;</span><span class="p">:</span> <span class="n">Weathering</span><span class="p">,</span>
-    <span class="s1">&#39;uplift&#39;</span><span class="p">:</span> <span class="n">Uplift</span><span class="p">,</span>
-    <span class="s1">&#39;cliff&#39;</span><span class="p">:</span> <span class="n">Cliff</span><span class="p">,</span>
-    <span class="s1">&#39;topo&#39;</span><span class="p">:</span> <span class="n">Topography</span><span class="p">,</span>
+    <span class="s2">&quot;topo&quot;</span><span class="p">:</span> <span class="n">Topography</span><span class="p">,</span>
+    <span class="s2">&quot;initZ&quot;</span><span class="p">:</span> <span class="n">InitialTopo</span><span class="p">,</span>
+    <span class="s2">&quot;grid&quot;</span><span class="p">:</span> <span class="n">Grid</span><span class="p">,</span>
+    <span class="s2">&quot;sea_level&quot;</span><span class="p">:</span> <span class="n">SLcurve</span><span class="p">,</span>
+    <span class="s2">&quot;erosion_mode1&quot;</span><span class="p">:</span><span class="n">Simple</span><span class="p">,</span>
+    <span class="s2">&quot;erosion_mode2&quot;</span><span class="p">:</span><span class="n">Weathering</span><span class="p">,</span>
+    <span class="s2">&quot;Cliff&quot;</span><span class="p">:</span> <span class="n">Cliff</span><span class="p">,</span>
+    <span class="s2">&quot;uplift&quot;</span><span class="p">:</span> <span class="n">Uplift</span><span class="p">,</span>
 <span class="p">})</span>
 </pre></div>
 </div>
 </div>
 </div>
+<p>Of course, you can just call a model itself and use it</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Or simply import a pre-built model</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">SEOLAB.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">model_simple_salt</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">SEOLAB.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">model_simple_salt</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="n">model_simple_salt</span><span class="p">)</span>
 </pre></div>
@@ -566,27 +576,27 @@
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;xsimlab.Model (8 processes, 14 inputs)&gt;
-sea_level
-    mode                     [in] Option : Static, Fluctuating, Flu...
-    current                  [in] Final sea level elevation of the ...
-    supra_elev               [in] elevation of upper limit of inter...
-    wave_planation_depth     [in] water depth of wave cut platform ...
 grid
     dx                       [in] distance between grid nodes
     length                   [in] spatial extent of the model domain
 initZ
     slope                    [in] initial terrain slope
     slope2                   [in] in case of slope break, shallower...
-erosion_mode2
-    R_weathering             [in] Retreat rate by weathering, m/yr
-uplift
-    U                        [in] Uplift rate in (mm / yr)
+sea_level
+    mode                     [in] Option : Static, Fluctuating, Flu...
+    current                  [in] Final sea level elevation of the ...
+    supra_elev               [in] elevation of upper limit of inter...
+    wave_planation_depth     [in] water depth of wave cut platform ...
 erosion_mode1
     wave_height              [in]
     wave_period              [in]
     Bc                       [in]
+erosion_mode2
+    R_weathering             [in] Retreat rate by weathering, m/yr
 Cliff
     C_cliff                  [in] sensitivity of cliff height consi...
+uplift
+    U                        [in] Uplift rate in (mm / yr)
 topo
 </pre></div>
 </div>
@@ -603,27 +613,7 @@ topo
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/a7df03baf8d84f72c855bf8ef20f17b5fe18fd9e195550db99348beac30af5e5.png" src="_images/a7df03baf8d84f72c855bf8ef20f17b5fe18fd9e195550db99348beac30af5e5.png" />
-</div>
-</div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">model_simple_salt</span><span class="o">.</span><span class="n">visualize</span><span class="p">(</span><span class="n">show_inputs</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<img alt="_images/91e715c64c591c7779471c595abbba866240c529166c21ebdee8c7f50251d790.png" src="_images/91e715c64c591c7779471c595abbba866240c529166c21ebdee8c7f50251d790.png" />
-</div>
-</div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">model_simple_salt</span><span class="o">.</span><span class="n">visualize</span><span class="p">(</span><span class="n">show_variables</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<img alt="_images/16091e179d5d6ac7d3bc2756bd997f12b0b5460019adbc3d0f3fda34a31228b6.png" src="_images/16091e179d5d6ac7d3bc2756bd997f12b0b5460019adbc3d0f3fda34a31228b6.png" />
+<img alt="_images/56c180cfdf2e4290c329acb0d9c324fbbb404eb4ee5f979a2812a7d2f22ee166.png" src="_images/56c180cfdf2e4290c329acb0d9c324fbbb404eb4ee5f979a2812a7d2f22ee166.png" />
 </div>
 </div>
 </section>
@@ -719,20 +709,24 @@ topo
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#big-picture">Big Picture</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#main-building-blocks-processes">Main Building Blocks (Processes)</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#processes">Processes</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#grid">1. <span class="xref std std-doc">Grid</span></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#initialtopo">2. <span class="xref std std-doc">InitialTopo</span></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#slcurve">3. <span class="xref std std-doc">SLcurve</span></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#simple">4. <code class="docutils literal notranslate"><span class="pre">Simple</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#anderson">5. <code class="docutils literal notranslate"><span class="pre">Anderson</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#scape">6. <code class="docutils literal notranslate"><span class="pre">Scape</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#weathering">7. <code class="docutils literal notranslate"><span class="pre">Weathering</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cliff">8. <span class="xref std std-doc">Cliff</span></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#uplift">9. <span class="xref std std-doc">Uplift</span></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#topography">10. <span class="xref std std-doc">Topography</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#erosionmodel">4. <span class="xref std std-doc">ErosionModel</span></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#simple">4-1. <span class="xref std std-doc">Simple</span></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#anderson">4-2. <span class="xref std std-doc">Anderson</span></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#scape">4-3. <span class="xref std std-doc">Scape</span></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#weathering">4-4. <span class="xref std std-doc">Weathering</span></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#weathering-lognormal">4-5. <span class="xref std std-doc">Weathering_lognormal</span></a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ready-to-use-models">Ready-to-Use Models</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cliff">5. <span class="xref std std-doc">Cliff</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#uplift">6. <span class="xref std std-doc">Uplift</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#topography">7. <span class="xref std std-doc">Topography</span></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#models">Models</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#visualizing-the-model-structure">Visualizing the Model Structure</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-erosion-is-applied-to-the-topography">How Erosion is Applied to the Topography</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#delta-elevation-vertical-erosion-immediate"><code class="docutils literal notranslate"><span class="pre">delta_elevation</span></code> — Vertical erosion (immediate)</a></li>

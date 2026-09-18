@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -64,7 +64,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Uplift" href="Uplift.html" />
-    <link rel="prev" title="SLcurve" href="SLcurve.html" />
+    <link rel="prev" title="Weathering_lognormal" href="Weathering_lognormal.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -182,11 +182,16 @@
 <li class="toctree-l1"><a class="reference internal" href="Grid.html">Grid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="InitialTopo.html">InitialTopo</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SLcurve.html">SLcurve</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Simple.html">Simple</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Anderson.html">Anderson</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Scape.html">Scape</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Weathering.html">Weathering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Weathering_lognormal.html">Weathering_lognormal</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Cliff</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Uplift.html">Uplift</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Topography.html">Topography</a></li>
 </ul>
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">Visualization code</span></p>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Visualization tool</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../codes_visualization.html">Visualization codes</a></li>
 </ul>
@@ -383,7 +388,6 @@
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#input-variables">Input Variables</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#in-out-variables">In-out Variables</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#output-variables">Output Variables</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#full-code">Full code</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#notes">Notes</a></li>
@@ -402,7 +406,7 @@
 <h1>Cliff<a class="headerlink" href="#cliff" title="Link to this heading">#</a></h1>
 <section id="overview">
 <h2>Overview<a class="headerlink" href="#overview" title="Link to this heading">#</a></h2>
-<p>Decision maker of how many cells of horizontal erosion should occur</p>
+<p>Collects cumulative erosion damage from all erosion processes and determines whether cliff retreat occurs at the shoreline or supratidal zone. And if so, by how many grid cells. Cliff retreat is modulated by a talus factor that accounts for cliff height.</p>
 </section>
 <section id="input-variables">
 <h2>Input Variables<a class="headerlink" href="#input-variables" title="Link to this heading">#</a></h2>
@@ -418,67 +422,52 @@
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">C_cliff</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">xs.variable</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">in</span></code></p></td>
-<td><p>sensitivity of cliff height consideration</p></td>
+<td><p>Sensitivity of cliff height consideration for talus effect, default <code class="docutils literal notranslate"><span class="pre">0.0</span></code> (no talus)</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">delta_elevation</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">xs.group</span></code></p></td>
-<td><p>-</p></td>
-<td><p>Amount of change in <code class="docutils literal notranslate"><span class="pre">elevation</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">xs.group('de_erosion')</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">in</span></code></p></td>
+<td><p>Vertical elevation changes from all erosion processes</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">delta_damage</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">xs.group</span></code></p></td>
-<td><p>-</p></td>
-<td><p>Amount of change in <code class="docutils literal notranslate"><span class="pre">damage</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">xs.group('Ecumul')</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">in</span></code></p></td>
+<td><p>Cumulative erosion damage from all erosion processes</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">x</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">xs.foreign</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">in</span></code></p></td>
-<td><p>Imported from <span class="xref std std-doc">Grid</span></p></td>
+<td><p>Spatial coordinate array — from <span class="xref std std-doc">Grid</span></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dx</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">xs.foreign</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">in</span></code></p></td>
-<td><p>Imported from <span class="xref std std-doc">Grid</span></p></td>
+<td><p>Grid spacing — from <span class="xref std std-doc">Grid</span></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wave_planation_depth</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">xs.foreign</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">in</span></code></p></td>
-<td><p>Imported from <span class="xref std std-doc">SLcurve</span></p></td>
+<td><p>Wave base depth below sea level — from <span class="xref std std-doc">SLcurve</span></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">supra_elev</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">xs.foreign</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">in</span></code></p></td>
-<td><p>Imported from <span class="xref std std-doc">SLcurve</span></p></td>
+<td><p>Upper elevation limit of the weathering zone — from <span class="xref std std-doc">SLcurve</span></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sea_level</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">xs.foreign</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">in</span></code></p></td>
-<td><p>Imported from <span class="xref std std-doc">SLcurve</span></p></td>
+<td><p>Current sea level — from <span class="xref std std-doc">SLcurve</span></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">elevation</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">xs.foreign</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">in</span></code></p></td>
-<td><p>Imported from <span class="xref std std-doc">Topography</span></p></td>
+<td><p>Current elevation profile — from <span class="xref std std-doc">Topography</span></p></td>
 </tr>
-</tbody>
-</table>
-</div>
-</section>
-<section id="in-out-variables">
-<h2>In-out Variables<a class="headerlink" href="#in-out-variables" title="Link to this heading">#</a></h2>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Variable</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Intent</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">damage</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">damage</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">xs.variable</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">inout</span></code></p></td>
-<td><p>tracking of the damage</p></td>
+<td><p>Persistent damage accumulation array across timesteps</p></td>
 </tr>
 </tbody>
 </table>
@@ -496,14 +485,14 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">delta_elevation_cliff</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">xs.variable</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">xs.variable(groups='de2')</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">out</span></code></p></td>
-<td><p>Amount of change in <code class="docutils literal notranslate"><span class="pre">elevation</span></code> by cliff failure</p></td>
+<td><p>Elevation change from cliff retreat this timestep — collected by <span class="xref std std-doc">Topography</span></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">delta_elevation_correction</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">xs.variable</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">xs.variable(groups='de2')</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">out</span></code></p></td>
-<td><p>To cancel out the <code class="docutils literal notranslate"><span class="pre">delta_elevation</span></code> from erosion models</p></td>
+<td><p>Elevation correction term (currently unused) — collected by <span class="xref std std-doc">Topography</span></p></td>
 </tr>
 </tbody>
 </table>
@@ -522,7 +511,6 @@
 <span class="sd">    &quot;&quot;&quot;</span>
 
     <span class="n">C_cliff</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">variable</span><span class="p">(</span><span class="n">default</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">description</span> <span class="o">=</span> <span class="s1">&#39;sensitivity of cliff height consideration&#39;</span><span class="p">)</span>
-    <span class="n">damage</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">variable</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="n">intent</span> <span class="o">=</span> <span class="s1">&#39;inout&#39;</span><span class="p">,</span> <span class="n">description</span> <span class="o">=</span> <span class="s1">&#39;tracking of the damage&#39;</span><span class="p">)</span>
     <span class="n">delta_elevation</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s1">&#39;de_erosion&#39;</span><span class="p">)</span> <span class="c1"># Only ErosionModel feeds this</span>
     <span class="n">delta_damage</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="s1">&#39;Ecumul&#39;</span><span class="p">)</span>
     <span class="n">x</span>  <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">foreign</span><span class="p">(</span><span class="n">Grid</span><span class="p">,</span> <span class="s1">&#39;x&#39;</span><span class="p">)</span>
@@ -531,6 +519,8 @@
     <span class="n">supra_elev</span>           <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">foreign</span><span class="p">(</span><span class="n">SLcurve</span><span class="p">,</span> <span class="s1">&#39;supra_elev&#39;</span><span class="p">)</span>
     <span class="n">sea_level</span>            <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">foreign</span><span class="p">(</span><span class="n">SLcurve</span><span class="p">,</span> <span class="s1">&#39;sea_level&#39;</span><span class="p">)</span>
     <span class="n">elevation</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">foreign</span><span class="p">(</span><span class="n">Topography</span><span class="p">,</span> <span class="s1">&#39;elevation&#39;</span><span class="p">)</span>
+
+    <span class="n">damage</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">variable</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="n">intent</span> <span class="o">=</span> <span class="s1">&#39;inout&#39;</span><span class="p">,</span> <span class="n">description</span> <span class="o">=</span> <span class="s1">&#39;tracking of the damage&#39;</span><span class="p">)</span>
 
     <span class="n">delta_elevation_cliff</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">variable</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">,</span><span class="n">intent</span> <span class="o">=</span> <span class="s1">&#39;out&#39;</span><span class="p">,</span> <span class="n">groups</span><span class="o">=</span> <span class="s1">&#39;de2&#39;</span><span class="p">)</span>
     <span class="n">delta_elevation_correction</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">variable</span><span class="p">(</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="n">intent</span> <span class="o">=</span> <span class="s1">&#39;out&#39;</span><span class="p">,</span> <span class="n">groups</span> <span class="o">=</span> <span class="s1">&#39;de2&#39;</span><span class="p">)</span>
@@ -567,10 +557,10 @@
             <span class="n">n_dx</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">damage_shoreline</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">dx</span><span class="p">)</span> 
 
             <span class="bp">self</span><span class="o">.</span><span class="n">delta_elevation_cliff</span><span class="p">[</span><span class="n">shoreline</span><span class="p">:</span> <span class="n">shoreline</span> <span class="o">+</span> <span class="n">n_dx</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">sea_level</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">wave_planation_depth</span><span class="p">)</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">elevation</span><span class="p">[</span><span class="n">shoreline</span><span class="p">:</span> <span class="n">shoreline</span> <span class="o">+</span> <span class="n">n_dx</span><span class="p">]</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">delta_elevation_correction</span><span class="p">[</span><span class="n">shoreline</span><span class="p">:</span> <span class="n">shoreline</span> <span class="o">+</span> <span class="n">n_dx</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span> <span class="n">tot_de</span><span class="p">[</span><span class="n">shoreline</span><span class="p">:</span> <span class="n">shoreline</span> <span class="o">+</span> <span class="n">n_dx</span><span class="p">]</span> <span class="c1"># no erosion on cliff eroded surface </span>
+            <span class="c1"># self.delta_elevation_correction[shoreline: shoreline + n_dx] = - tot_de[shoreline: shoreline + n_dx] # no erosion on cliff eroded surface </span>
 
             <span class="n">rem</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">damage</span><span class="p">[</span><span class="n">shoreline</span><span class="p">]</span> <span class="o">-</span> <span class="n">n_dx</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">dx</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">damage</span><span class="p">[</span><span class="n">shoreline</span> <span class="p">:</span> <span class="n">shoreline</span> <span class="o">+</span> <span class="n">n_dx</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">damage</span><span class="p">[</span><span class="n">shoreline</span> <span class="p">:</span> <span class="n">shoreline</span> <span class="o">+</span> <span class="n">n_dx</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">damage</span><span class="p">[</span><span class="n">shoreline</span> <span class="o">+</span> <span class="n">n_dx</span><span class="p">]</span> <span class="o">=</span> <span class="n">rem</span>
 
         <span class="c1"># Cliff retreat by weathering</span>
@@ -579,10 +569,10 @@
             <span class="n">n_dx</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">damage_supratide</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">dx</span><span class="p">)</span>
 
             <span class="bp">self</span><span class="o">.</span><span class="n">delta_elevation_cliff</span><span class="p">[</span><span class="n">supratide</span><span class="p">:</span> <span class="n">supratide</span> <span class="o">+</span> <span class="n">n_dx</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">sea_level</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">supra_elev</span><span class="p">)</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">elevation</span><span class="p">[</span><span class="n">supratide</span><span class="p">:</span> <span class="n">supratide</span> <span class="o">+</span> <span class="n">n_dx</span><span class="p">]</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">delta_elevation_correction</span><span class="p">[</span><span class="n">supratide</span><span class="p">:</span> <span class="n">supratide</span> <span class="o">+</span> <span class="n">n_dx</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span> <span class="n">tot_de</span><span class="p">[</span><span class="n">supratide</span><span class="p">:</span> <span class="n">supratide</span> <span class="o">+</span> <span class="n">n_dx</span><span class="p">]</span> <span class="c1"># no erosion on cliff eroded surface </span>
+            <span class="c1"># self.delta_elevation_correction[supratide: supratide + n_dx] = - tot_de[supratide: supratide + n_dx] # no erosion on cliff eroded surface </span>
            
             <span class="n">rem</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">damage</span><span class="p">[</span><span class="n">supratide</span><span class="p">]</span> <span class="o">-</span> <span class="n">n_dx</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">dx</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">damage</span><span class="p">[</span><span class="n">supratide</span> <span class="p">:</span> <span class="n">supratide</span> <span class="o">+</span> <span class="n">n_dx</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">damage</span><span class="p">[</span><span class="n">supratide</span> <span class="p">:</span> <span class="n">supratide</span> <span class="o">+</span> <span class="n">n_dx</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">damage</span><span class="p">[</span><span class="n">supratide</span> <span class="o">+</span> <span class="n">n_dx</span><span class="p">]</span> <span class="o">=</span> <span class="n">rem</span>
 </pre></div>
 </div>
@@ -624,12 +614,12 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="SLcurve.html"
+       href="Weathering_lognormal.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">SLcurve</p>
+        <p class="prev-next-title">Weathering_lognormal</p>
       </div>
     </a>
     <a class="right-next"
@@ -661,7 +651,6 @@
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#input-variables">Input Variables</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#in-out-variables">In-out Variables</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#output-variables">Output Variables</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#full-code">Full code</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#notes">Notes</a></li>

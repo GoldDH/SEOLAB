@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -63,6 +63,8 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'processes/Simple';</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Anderson" href="Anderson.html" />
+    <link rel="prev" title="SLcurve" href="SLcurve.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -113,8 +115,6 @@
     <div class="bd-container__inner bd-page-width">
       
       
-      
-        
       
       <dialog id="pst-primary-sidebar-modal"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
@@ -178,14 +178,20 @@
 <li class="toctree-l1"><a class="reference internal" href="../chapter3_expansion.html">Chapter 3: Plugging in Your Own Erosion Model</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Process Reference</span></p>
-<ul class="nav bd-sidenav">
+<ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="Grid.html">Grid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="InitialTopo.html">InitialTopo</a></li>
 <li class="toctree-l1"><a class="reference internal" href="SLcurve.html">SLcurve</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Topography.html">Topography</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Simple</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Anderson.html">Anderson</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Scape.html">Scape</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Weathering.html">Weathering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Weathering_lognormal.html">Weathering_lognormal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Cliff.html">Cliff</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Uplift.html">Uplift</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Topography.html">Topography</a></li>
 </ul>
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">Visualization code</span></p>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Visualization tool</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../codes_visualization.html">Visualization codes</a></li>
 </ul>
@@ -382,7 +388,6 @@
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#input-variables">Input Variables</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#output-variables">Output Variables</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#full-code">Full code</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#notes">Notes</a></li>
 </ul>
@@ -400,7 +405,7 @@
 <h1>Simple<a class="headerlink" href="#simple" title="Link to this heading">#</a></h1>
 <section id="overview">
 <h2>Overview<a class="headerlink" href="#overview" title="Link to this heading">#</a></h2>
-<p>Wave erosion model assuming constant backwearing at the shoreline.</p>
+<p>Wave erosion model assuming constant backwearing at the shoreline. The erosion damage accumulated per timestep is proportional to <code class="docutils literal notranslate"><span class="pre">Bc</span></code>, the offshore wave power (computed from <code class="docutils literal notranslate"><span class="pre">wave_height</span></code> and <code class="docutils literal notranslate"><span class="pre">wave_period</span></code>), and the timestep length.</p>
 </section>
 <section id="input-variables">
 <h2>Input Variables<a class="headerlink" href="#input-variables" title="Link to this heading">#</a></h2>
@@ -413,82 +418,79 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">slope</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">wave_height</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">xs.variable</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">in</span></code></p></td>
-<td><p>initial terrain slope</p></td>
+<td><p>offshore wave height in m</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">slope2</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wave_period</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">xs.variable</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">in</span></code></p></td>
-<td><p>in case of slope break, you can set this differently with <code class="docutils literal notranslate"><span class="pre">slope</span></code></p></td>
+<td><p>offshore wave period in s</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">x</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">xs.foreign</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Bc</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">xs.variable</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">in</span></code></p></td>
-<td><p>Imported from <span class="xref std std-doc">Grid</span></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">length</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">xs.foreign</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">in</span></code></p></td>
-<td><p>Imported from <span class="xref std std-doc">Grid</span></p></td>
+<td><p>Erosion coefficient — converts wave power to shoreline retreat (m/yr)</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-</section>
-<section id="output-variables">
-<h2>Output Variables<a class="headerlink" href="#output-variables" title="Link to this heading">#</a></h2>
-<div class="pst-scrollable-table-container"><table class="table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Variable</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Intent</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">elevation</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">xs.foreign</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">out</span></code></p></td>
-<td><p>elevation of each point, Calculated once and export to <span class="xref std std-doc">Topography</span></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">damage</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">xs.foreign</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">out</span></code></p></td>
-<td><p>damage(horizontal erosion) stored at the point</p></td>
-</tr>
-</tbody>
-</table>
-</div>
+<p><em>(All inherited variables from <span class="xref std std-doc">ErosionModel</span> are also available.)</em></p>
 </section>
 <section id="full-code">
 <h2>Full code<a class="headerlink" href="#full-code" title="Link to this heading">#</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@xs</span><span class="o">.</span><span class="n">process</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">InitialTopo</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    This will set the initial topography.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-
-    <span class="n">slope</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">variable</span><span class="p">(</span><span class="n">static</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">default</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span> <span class="n">description</span> <span class="o">=</span> <span class="s1">&#39;initial terrain slope&#39;</span><span class="p">)</span>
-    <span class="n">slope2</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">variable</span><span class="p">(</span><span class="n">static</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">default</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span> <span class="n">description</span> <span class="o">=</span> <span class="s1">&#39;in case of slope break, shallower and gentler inner part&#39;</span><span class="p">)</span>
-    <span class="n">x</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">foreign</span><span class="p">(</span><span class="n">Grid</span><span class="p">,</span><span class="s2">&quot;x&quot;</span><span class="p">)</span>
-    <span class="n">length</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">foreign</span><span class="p">(</span><span class="n">Grid</span><span class="p">,</span><span class="s1">&#39;length&#39;</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Simple</span><span class="p">(</span><span class="n">ErosionModel</span><span class="p">):</span>
     
-    <span class="n">elevation</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">foreign</span><span class="p">(</span><span class="n">Topography</span><span class="p">,</span> <span class="s1">&#39;elevation&#39;</span><span class="p">,</span> <span class="n">intent</span> <span class="o">=</span> <span class="s1">&#39;out&#39;</span><span class="p">,</span> <span class="n">description</span> <span class="o">=</span> <span class="s1">&#39;elevation of each point&#39;</span><span class="p">)</span>
-    <span class="n">damage</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">foreign</span><span class="p">(</span><span class="n">Cliff</span><span class="p">,</span><span class="s1">&#39;damage&#39;</span><span class="p">,</span><span class="n">intent</span> <span class="o">=</span> <span class="s1">&#39;out&#39;</span><span class="p">,</span> <span class="n">description</span> <span class="o">=</span> <span class="s1">&#39;damage(horizontal erosion) stored at the point&#39;</span><span class="p">)</span>
+    <span class="n">wave_height</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">variable</span><span class="p">()</span>
+    <span class="n">wave_period</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">variable</span><span class="p">()</span>
+    <span class="n">Bc</span> <span class="o">=</span> <span class="n">xs</span><span class="o">.</span><span class="n">variable</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">initialize</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="n">elevation1</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">slope</span>
-        <span class="n">elevation2</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">slope2</span> <span class="o">+</span> <span class="mi">1</span><span class="o">/</span><span class="mi">3</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">length</span> <span class="o">*</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">slope</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">slope2</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">elevation</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">elevation1</span><span class="p">,</span> <span class="n">elevation2</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">damage</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">*</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">delta_elevation</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">*</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">delta_damage</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">*</span> <span class="mi">0</span> 
+    
+    <span class="nd">@xs</span><span class="o">.</span><span class="n">runtime</span><span class="p">(</span><span class="n">args</span> <span class="o">=</span> <span class="s1">&#39;step_delta&#39;</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">run_step</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">dt</span><span class="p">):</span>
+        <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">delta_damage</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">delta_elevation</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">shoreline_i</span><span class="p">]</span> <span class="o">=</span> <span class="n">merge_xr_simple</span><span class="o">.</span><span class="n">simple_model</span><span class="p">(</span><span class="n">dt</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">Bc</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">elevation</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">wave_height</span><span class="p">,</span>
+                                                               <span class="bp">self</span><span class="o">.</span><span class="n">wave_period</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">sea_level</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">dx</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">wave_planation_depth</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">simple_model</span><span class="p">(</span><span class="n">dt</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">Bc_simple</span><span class="p">,</span> <span class="n">elevation</span><span class="p">,</span> <span class="n">wave_height</span><span class="p">,</span> <span class="n">wave_period</span><span class="p">,</span> <span class="n">sea_level</span><span class="p">,</span> <span class="n">dx</span><span class="p">,</span> <span class="n">wave_planation_depth</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    This model simulates the most simple case of coastal erosion.</span>
+<span class="sd">    The erosion rate will be proportional to the wave energy only.</span>
+
+<span class="sd">    Parameters:</span>
+<span class="sd">    Bc_simple : coefficient that converts the wave energy to the amount of erosion in length </span>
+<span class="sd">    elevation : elevation of topography, in profile</span>
+<span class="sd">    U : uplift rate </span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="c1"># Calculate the wave characteristics </span>
+    <span class="n">E_w</span> <span class="o">=</span> <span class="n">fn_waveenergy</span><span class="p">(</span><span class="n">wave_height</span><span class="p">)</span> <span class="c1"># wave energy, kg/s2 (per unit length)</span>
+    <span class="n">V</span> <span class="o">=</span> <span class="n">fn_wavespeed</span><span class="p">(</span><span class="n">wave_period</span><span class="p">)</span> <span class="c1"># wave speed</span>
+    <span class="n">P_off</span> <span class="o">=</span> <span class="n">fn_wavepower</span><span class="p">(</span><span class="n">E_w</span><span class="p">,</span><span class="n">V</span><span class="p">)</span>
+    
+    <span class="c1"># Initialization    </span>
+    <span class="n">delta_elevation</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">elevation</span><span class="p">)</span>
+    <span class="n">delta_damage</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">elevation</span><span class="p">)</span>
+    
+    <span class="n">i_shoreline</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">elevation</span> <span class="o">&gt;</span> <span class="n">sea_level</span> <span class="o">-</span> <span class="n">wave_planation_depth</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">i_shoreline</span> <span class="o">&lt;</span><span class="mi">0</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;WARNING: Invalid shoreline or wavebase index, skipping erosion step.&#39;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">delta_damage</span><span class="p">,</span> <span class="n">delta_elevation</span><span class="p">,</span> <span class="n">i_shoreline</span> <span class="c1"># Do not modify if indices are invalid</span>
+        
+    <span class="n">delta_damage</span><span class="p">[</span><span class="n">i_shoreline</span><span class="p">]</span> <span class="o">+=</span> <span class="n">P_off</span> <span class="o">*</span> <span class="n">Bc_simple</span> <span class="o">*</span> <span class="n">dt</span>
+    
+    <span class="k">return</span> <span class="n">delta_damage</span><span class="p">,</span> <span class="n">delta_elevation</span><span class="p">,</span> <span class="n">i_shoreline</span>
 </pre></div>
 </div>
 </section>
 <section id="notes">
 <h2>Notes<a class="headerlink" href="#notes" title="Link to this heading">#</a></h2>
-<p>Any additional notes, caveats, or references.</p>
 </section>
 </section>
 
@@ -522,6 +524,24 @@
                 <footer class="prev-next-footer d-print-none">
                   
 <div class="prev-next-area">
+    <a class="left-prev"
+       href="SLcurve.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">SLcurve</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="Anderson.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Anderson</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
 </div>
                 </footer>
               
@@ -542,7 +562,6 @@
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#input-variables">Input Variables</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#output-variables">Output Variables</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#full-code">Full code</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#notes">Notes</a></li>
 </ul>

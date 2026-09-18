@@ -12,6 +12,7 @@ class ErosionModel:
     This will set values for common parameters and used for defining the working rules of erosion models
     """
 
+    delta_elevation = xs.variable('x',intent = 'out', groups = ('de', 'de_erosion'))
     delta_damage = xs.variable('x', intent = 'out',groups = 'Ecumul')
     shoreline_i = xs.variable(intent = 'out')
     supratide_i = xs.variable(intent = 'out')
@@ -20,7 +21,6 @@ class ErosionModel:
     dx = xs.foreign(Grid, 'dx')
     sea_level = xs.foreign(SLcurve, 'sea_level')
     elevation = xs.foreign(Topography, "elevation")
-    delta_elevation = xs.variable('x',intent = 'out', groups = ('de', 'de_erosion'))
     wave_planation_depth = xs.foreign(SLcurve, 'wave_planation_depth')
     supra_elev = xs.foreign(SLcurve, 'supra_elev')
 
@@ -99,7 +99,6 @@ class Weathering(ErosionModel):
     This is erosion model which makes only vertical erosion
     """
     R_weathering = xs.variable (default = 5e-3, description = 'Retreat rate by weathering, m/yr')
-    supra_elev = xs.foreign(SLcurve,'supra_elev')
 
     def initialize(self):
         self.delta_elevation = self.x * 0
@@ -117,8 +116,6 @@ class Weathering_lognormal(ErosionModel):
     """
 
     R_weathering = xs.variable (default = 5e-3, description = 'Retreat rate by weathering, m/yr')
-    supra_elev = xs.foreign(SLcurve,'supra_elev')
-
     def initialize(self):
         self.delta_elevation = self.x * 0
         self.delta_damage = self.x * 0 

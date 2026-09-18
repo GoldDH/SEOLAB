@@ -2,34 +2,29 @@
 
 ## Overview
 
-Decision maker of how many cells of horizontal erosion should occur
+Collects cumulative erosion damage from all erosion processes and determines whether cliff retreat occurs at the shoreline or supratidal zone. And if so, by how many grid cells. Cliff retreat is modulated by a talus factor that accounts for cliff height.
 
 ## Input Variables
 
 | Variable | Type | Intent | Description |
 |----------|------|--------|-------------|
-| `C_cliff` | `xs.variable` | `in` | sensitivity of cliff height consideration |
-| `delta_elevation` | `xs.group` | - | Amount of change in `elevation` |
-| `delta_damage` | `xs.group` | - | Amount of change in `damage` |
-| `x` | `xs.foreign` | `in` | Imported from {doc}`Grid <processes/Grid>` |
-| `dx` | `xs.foreign` | `in` | Imported from {doc}`Grid <processes/Grid>` |
-| `wave_planation_depth` | `xs.foreign` | `in` | Imported from {doc}`SLcurve <processes/SLcurve>` |
-| `supra_elev` | `xs.foreign` | `in` | Imported from {doc}`SLcurve <processes/SLcurve>` |
-| `sea_level` | `xs.foreign` | `in` | Imported from {doc}`SLcurve <processes/SLcurve>` |
-| `elevation` | `xs.foreign` | `in` | Imported from {doc}`Topography <processes/Topography>` |
-
-## In-out Variables
-
-| Variable | Type | Intent | Description |
-|----------|------|--------|-------------|
-| `damage` | `xs.variable` | `inout` | tracking of the damage |
+| `C_cliff` | `xs.variable` | `in` | Sensitivity of cliff height consideration for talus effect, default `0.0` (no talus) |
+| `delta_elevation` | `xs.group('de_erosion')` | `in` | Vertical elevation changes from all erosion processes |
+| `delta_damage` | `xs.group('Ecumul')` | `in` | Cumulative erosion damage from all erosion processes |
+| `x` | `xs.foreign` | `in` | Spatial coordinate array — from {doc}`Grid <processes/Grid>` |
+| `dx` | `xs.foreign` | `in` | Grid spacing — from {doc}`Grid <processes/Grid>` |
+| `wave_planation_depth` | `xs.foreign` | `in` | Wave base depth below sea level — from {doc}`SLcurve <processes/SLcurve>` |
+| `supra_elev` | `xs.foreign` | `in` | Upper elevation limit of the weathering zone — from {doc}`SLcurve <processes/SLcurve>` |
+| `sea_level` | `xs.foreign` | `in` | Current sea level — from {doc}`SLcurve <processes/SLcurve>` |
+| `elevation` | `xs.foreign` | `in` | Current elevation profile — from {doc}`Topography <processes/Topography>` |
+| `damage` | `xs.variable` | `inout` | Persistent damage accumulation array across timesteps |
 
 ## Output Variables
 
 | Variable | Type | Intent | Description |
 |----------|------|--------|-------------|
-| `delta_elevation_cliff` | `xs.variable` | `out` | Amount of change in `elevation` by cliff failure |
-| `delta_elevation_correction` | `xs.variable` | `out` | To cancel out the `delta_elevation` from erosion models|
+| `delta_elevation_cliff` | `xs.variable(groups='de2')` | `out` | Elevation change from cliff retreat this timestep — collected by {doc}`Topography <processes/Topography>` |
+| `delta_elevation_correction` | `xs.variable(groups='de2')` | `out` | Elevation correction term (currently unused) — collected by {doc}`Topography <processes/Topography>` |
 
 ## Full code
 
@@ -45,7 +40,6 @@ class Cliff:
     """
 
     C_cliff = xs.variable(default = 0.0, description = 'sensitivity of cliff height consideration')
-    damage = xs.variable('x', intent = 'inout', description = 'tracking of the damage')
     delta_elevation = xs.group('de_erosion') # Only ErosionModel feeds this
     delta_damage = xs.group('Ecumul')
     x  = xs.foreign(Grid, 'x')
@@ -54,6 +48,8 @@ class Cliff:
     supra_elev           = xs.foreign(SLcurve, 'supra_elev')
     sea_level            = xs.foreign(SLcurve, 'sea_level')
     elevation = xs.foreign(Topography, 'elevation')
+
+    damage = xs.variable('x', intent = 'inout', description = 'tracking of the damage')
 
     delta_elevation_cliff = xs.variable('x',intent = 'out', groups= 'de2')
     delta_elevation_correction = xs.variable('x', intent = 'out', groups = 'de2')
@@ -90,10 +86,10 @@ class Cliff:
             n_dx = int(damage_shoreline / self.dx) 
 
             self.delta_elevation_cliff[shoreline: shoreline + n_dx] = (self.sea_level - self.wave_planation_depth) - self.elevation[shoreline: shoreline + n_dx]
-            self.delta_elevation_correction[shoreline: shoreline + n_dx] = - tot_de[shoreline: shoreline + n_dx] # no erosion on cliff eroded surface 
+            # self.delta_elevation_correction[shoreline: shoreline + n_dx] = - tot_de[shoreline: shoreline + n_dx] # no erosion on cliff eroded surface 
 
             rem = self.damage[shoreline] - n_dx * self.dx
-            self.damage[shoreline : shoreline + n_dx + 1] = 0
+            self.damage[shoreline : shoreline + n_dx] = 0
             self.damage[shoreline + n_dx] = rem
 
         # Cliff retreat by weathering
@@ -102,10 +98,10 @@ class Cliff:
             n_dx = int(damage_supratide / self.dx)
 
             self.delta_elevation_cliff[supratide: supratide + n_dx] = (self.sea_level + self.supra_elev) - self.elevation[supratide: supratide + n_dx]
-            self.delta_elevation_correction[supratide: supratide + n_dx] = - tot_de[supratide: supratide + n_dx] # no erosion on cliff eroded surface 
+            # self.delta_elevation_correction[supratide: supratide + n_dx] = - tot_de[supratide: supratide + n_dx] # no erosion on cliff eroded surface 
            
             rem = self.damage[supratide] - n_dx * self.dx
-            self.damage[supratide : supratide + n_dx + 1] = 0
+            self.damage[supratide : supratide + n_dx] = 0
             self.damage[supratide + n_dx] = rem
 ```
 

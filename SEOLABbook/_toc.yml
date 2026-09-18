@@ -11,14 +11,21 @@ parts:
   - file: chapter2-2_visualization
   - file: chapter2-3_functions
   - file: chapter3_expansion
+
 - caption: Process Reference
   chapters:
   - file: processes/Grid
   - file: processes/InitialTopo
   - file: processes/SLcurve
+  - file: processes/Simple
+  - file: processes/Anderson
+  - file: processes/Scape
+  - file: processes/Weathering
+  - file: processes/Weathering_lognormal
   - file: processes/Cliff
   - file: processes/Uplift
   - file: processes/Topography
-- caption: Visualization code
+
+- caption: Visualization tool
   chapters:
   - file: codes_visualization
